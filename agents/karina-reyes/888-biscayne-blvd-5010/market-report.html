@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Analysis | 888 Biscayne Blvd, Unit 5010</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #002244;
+            --accent: #2A9D8F;
+            --bg-light: #FFFFFF;
+            --card-bg: #FFFFFF;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border: #E0E0E0;
+            --gradient: linear-gradient(135deg, #002244 0%, #004488 100%);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --danger: #E76F51;
+            --warning: #F4A261;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--card-bg);
+            padding: 2rem 5%;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .property-title h1 {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .property-title h2 {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .property-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--accent);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        main {
+            padding: 3rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .report-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .report-section h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #F8F9FA;
+            border: 1px solid #E0E0E0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .stat-card.danger {
+            border-left-color: var(--danger);
+        }
+
+        .stat-card.warning {
+            border-left-color: var(--warning);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .feedback-list {
+            list-style: none;
+        }
+
+        .feedback-item {
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .feedback-item:last-child {
+            border-bottom: none;
+        }
+
+        .feedback-category {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.45rem;
+            display: inline-block;
+            background: rgba(42, 157, 143, 0.1);
+            color: var(--accent);
+            padding: 0.2rem 0.8rem;
+            border-radius: 99px;
+            font-size: 0.85rem;
+        }
+
+        .feedback-category.alert {
+            background: rgba(231, 111, 81, 0.12);
+            color: #c62828;
+        }
+
+        .recommendation-box {
+            background: linear-gradient(135deg, rgba(0, 34, 68, 0.05) 0%, rgba(42, 157, 143, 0.05) 100%);
+            border: 1px solid rgba(42, 157, 143, 0.25);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .recommendation-box h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .recommendation-list {
+            padding-left: 1.5rem;
+        }
+
+        .recommendation-list li {
+            margin-bottom: 1rem;
+        }
+
+        .recommendation-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .cycle-comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .cycle-card {
+            background: #F8F9FA;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .cycle-card h4 {
+            color: var(--primary);
+            font-size: 1.05rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .cycle-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.4rem 0;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed rgba(0,0,0,0.06);
+        }
+
+        .cycle-row:last-child {
+            border-bottom: none;
+        }
+
+        footer {
+            margin-top: 5rem;
+            padding: 3rem 5%;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .agent-contact {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-note {
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; text-align: center; gap: 1rem; }
+            .property-meta { justify-content: center; flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <div class="property-title">
+                <h1>Market &amp; Comp Analysis</h1>
+                <h2>888 Biscayne Blvd, Unit 5010 &mdash; Marina Blue &ldquo;Skyloft&rdquo; Residence</h2>
+            </div>
+            <div class="property-meta">
+                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Park West / Downtown Miami &bull; Miami, FL 33132</span>
+                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> 61 Days on Market (Coming Soon Oct 14 &bull; MLS Live Nov 5 &bull; Updated Dec 14, 2026)</span>
+                <span><strong>MLS #A12123727</strong> | 2 Beds / 2 Baths | 1,255 SqFt LA | 50th Floor Full East Skyloft (1 of 6) &bull; 10-Ft Ceilings | HOA $1,289/mo | Built 2008 | Asking: <strong>$875,000 ($697/SqFt)</strong></span>
+            </div>
+            <a href="index.html" class="back-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Back to Progress Report
+            </a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 01: Showing & Pipeline Activity -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                01 &mdash; Showing &amp; Pipeline Activity
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Buyer Tour Engagement &amp; Offer Breakthrough (Oct 14 &ndash; Dec 14, 2026 | 61-Day Review)</span>
+            </h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; text-align: center; margin-bottom: 2.5rem;">
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">5</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Total Showings (3 Last Week)</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">61</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Days on Market (41 on MLS)</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">574</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Cumulative Online Views</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">2</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Offers (1 Cash + 1 Verbal $725K)</div>
+                </div>
+            </div>
+
+            <div class="cycle-comparison-grid">
+                <div class="cycle-card">
+                    <h4>Coming Soon &amp; Tenant Prep (Oct 14 &ndash; Nov 8, 2026)</h4>
+                    <div class="cycle-row"><span>Days Elapsed:</span><strong>25 Days</strong></div>
+                    <div class="cycle-row"><span>Compass PDF Views:</span><strong>45 Views (pre-MLS)</strong></div>
+                    <div class="cycle-row"><span>Showings:</span><strong>0 (Tenant-occupied until Nov 2)</strong></div>
+                    <div class="cycle-row"><span>Milestone:</span><strong>MLS launched Nov 5, 2026</strong></div>
+                </div>
+                <div class="cycle-card">
+                    <h4>MLS Launch &amp; Initial Feedback (Nov 9 &ndash; Dec 6)</h4>
+                    <div class="cycle-row"><span>Days Elapsed:</span><strong>28 Days</strong></div>
+                    <div class="cycle-row"><span>Compass PDF Views:</span><strong>422 Views (291-view spike Nov 16&ndash;22!)</strong></div>
+                    <div class="cycle-row"><span>Showings:</span><strong>2 Visits (Agent preview + Buyer tour)</strong></div>
+                    <div class="cycle-row"><span>Feedback:</span><strong>Loved Bay views; flagged paint/cosmetic work</strong></div>
+                </div>
+                <div class="cycle-card" style="border-left: 4px solid #2A9D8F; background: #f2fbf9;">
+                    <h4>Breakthrough Week &amp; Negotiations (Dec 7 &ndash; Dec 13)</h4>
+                    <div class="cycle-row"><span>Days Elapsed:</span><strong>7 Days (61 Total DOM)</strong></div>
+                    <div class="cycle-row"><span>Compass PDF Views:</span><strong>107 Views (+10.3% WoW)</strong></div>
+                    <div class="cycle-row"><span>Showings:</span><strong>3 Private Showings</strong></div>
+                    <div class="cycle-row"><span>Outcome:</span><strong>1 Cash Offer Negotiating + $725K Verbal!</strong></div>
+                </div>
+            </div>
+
+            <p style="font-size: 1.05rem; color: #333; margin-top: 1.5rem; margin-bottom: 1rem;">
+                <strong>Executive Summary:</strong> Crossing the 60-Day Mark (61 DOM total; 41 days live on MLS) at <strong>$875,000 ($697/SqFt)</strong>, <strong>888 Biscayne Blvd, Unit 5010</strong> just delivered its strongest week of the campaign: <strong>3 private showings</strong> yielding <strong>1 written cash offer currently in negotiations</strong> and <strong>1 verbal offer at $725,000</strong>. Buyers consistently praise the rare 50th-floor 1-of-6 full east-facing Biscayne Bay view and 10-foot Skyloft ceilings, while discounting for interior cosmetic painting/prep work (painting quotes already obtained). In-building comparables clarify why bids are landing in the $725K&ndash;$800K corridor: <strong>Unit #4810</strong> (two floors below, exact 1,255 SqFt <code>-10</code> Skyloft match) closed at <strong>$740,000 ($590/SqFt)</strong>, and Nov 2026 Marina Blue 2BD closings traded at <strong>$725,000</strong> (#4001) and <strong>$795,000</strong> (#2009)&mdash;while turnkey penthouse <strong>#5508</strong> proved upside at <strong>$1,260,000 ($945/SqFt)</strong> on Nov 25, 2026.
+            </p>
+        </section>
+
+        <!-- 02: Digital Performance -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                02 &mdash; Digital Performance &amp; Marketing Reach
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Aggregated Multi-Channel Campaign Metrics (Oct 19 &ndash; Dec 13, 2026)</span>
+            </h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; text-align: center; margin-bottom: 2rem;">
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">574</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Cumulative Listing Views</div>
+                    <div style="font-size: 0.8rem; color: #666; margin-top: 0.25rem;">6 Weekly PDFs: 48.6% Syndication, 27.2% Compass, 16.9% Zillow</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">54,356</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Cumulative Emails Sent (Opened)</div>
+                    <div style="font-size: 0.8rem; color: #666; margin-top: 0.25rem;">8 Weeks of Broker &amp; Downtown Buyer Blasts</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">344</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Cumulative Social Media Views</div>
+                    <div style="font-size: 0.8rem; color: #666; margin-top: 0.25rem;">Social Promotion &amp; Skyloft Exposure</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03: Buyer Sentiment & Feedback -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                03 &mdash; Buyer Sentiment &amp; Feedback Analysis
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Prospect Objections &amp; Complete Chronological Showing Log</span>
+            </h2>
+
+            <ul class="feedback-list" style="margin-bottom: 2.5rem;">
+                <li class="feedback-item">
+                    <div class="feedback-category">1. Active Cash Offer Negotiations + $725,000 Verbal Backup (Week 9)</div>
+                    <p>Three private showings during Dec 7&ndash;13 produced immediate conversion&mdash;one cash offer now in active negotiations and a second buyer submitting a verbal $725,000 offer.</p>
+                </li>
+                <li class="feedback-item">
+                    <div class="feedback-category alert">2. Repeat Cosmetic Painting / Handyman Objection</div>
+                    <p>Both a Nov 16&ndash;22 buyer and a Dec 7&ndash;13 prospect passed specifically because the unit required more interior touch-up/painting work than they wanted to tackle. Karina has already secured two painting quotes for the owners.</p>
+                </li>
+                <li class="feedback-item">
+                    <div class="feedback-category alert">3. Exact Same-Stack Comp #4810 Anchoring Offers Around $725K&ndash;$795K</div>
+                    <p>Appraisers and buyers anchor directly to <strong>Unit #4810</strong> (identical 1,255 SF east-facing stack, sold <strong>$740,000 / $590/SF</strong>) and November 2026 building sales <strong>#4001 ($725K)</strong> and <strong>#2009 ($795K)</strong>&mdash;directly explaining the $725K verbal bid.</p>
+                </li>
+                <li class="feedback-item">
+                    <div class="feedback-category">4. Scarcity Premium (1 of 6 Full East Skylofts) &amp; Lower Carrying Cost</div>
+                    <p>Among Biscayne Corridor peers (900 Biscayne &amp; Marquis averaging $1,600&ndash;$1,984/mo HOA), Unit #5010 offers a rare 50th-floor panoramic Bay view, 10-ft ceilings, and a lean <strong>$1,289/mo HOA</strong>.</p>
+                </li>
+            </ul>
+
+            <h3 style="font-family: 'Georgia', serif; font-size: 1.35rem; margin-bottom: 1rem; color: #012143;">Chronological Verbatim Feedback Log (7 Entries)</h3>
+            <div style="background: #F8F9FA; border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; max-height: 520px; overflow-y: auto;">
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Dec 7 - Dec 13, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;Three private showings last week. We received one cash offer and are currently in negotiations. Another prospective buyer liked the unit but felt it required more work than they were willing to undertake. The third buyer expressed interest and verbally offered $725,000.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Nov 30 - Dec 6, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;No showings last week.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Nov 16 - Nov 22, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;Two visits with the same agent: an initial preview on behalf of the buyer, followed by a showing with the buyer. The buyer loved the views and high ceilings but felt the unit required more work than he was willing to undertake. Karina provided two painting quotes. We are awaiting the owner’s quote to determine next steps.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Nov 9 - Nov 15, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;No showings last week; one is scheduled for today. The painter has been contacted, and a quote is expected by tomorrow. Please confirm access arrangements for the handyman.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Nov 2 - Nov 8, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;No showings took place last week. The listing is scheduled to go live on Wednesday.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Oct 26 - Nov 1, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;Carlos is scheduled to meet with the tenants this Wednesday to familiarize himself with the unit.&quot;</p>
+                </div>
+                <div style="">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Oct 19 - Oct 25, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;Property is currently in Compass Coming Soon status (launched October 14, 2026). Showings are scheduled to begin November 2nd ahead of the November 5th MLS launch.&quot;</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04: Market Intelligence & Direct Competition -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                04 &mdash; Market Intelligence &amp; Direct Competition
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Marina Blue In-Building 2BD &amp; Biscayne Corridor 2005&ndash;2015 Condo MLS Analysis</span>
+            </h2>
+
+            <div class="stats-grid">
+                <div class="stat-card warning">
+                    <div class="stat-label">Subject Skyloft (Asking)</div>
+                    <div class="stat-value">$875,000</div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;"><strong>$697 / SqFt</strong> &bull; 2 Bed / 2 Bath &bull; 1,255 SF &bull; 50th Floor East &bull; HOA $1,289/mo</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Active Marina Blue 2BD (9)</div>
+                    <div class="stat-value">$982,778</div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;"><strong>$718 / SqFt</strong> Avg (Med <strong>$860,000 / $703/SF</strong> &bull; Range $669K&ndash;$1.912M)</p>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-label">Closed Marina Blue 2BD (15)</div>
+                    <div class="stat-value">$778,867</div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;"><strong>$602 / SqFt</strong> Avg &bull; Excl. $1.26M PH #5508 (14): <strong>$744,500 ($577/SF)</strong> &bull; Same-Line #4810: <strong>$740K ($590/SF)</strong></p>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; margin-bottom: 3.5rem; padding: 1rem;">
+                <p style="font-weight: 600; margin-bottom: 4.5rem;">Price/SqFt Market Position Visualizer (Marina Blue &amp; Corridor 2BD Range: $540 &ndash; $760/SqFt)</p>
+                <div style="position: relative; width: 100%; height: 24px; background: linear-gradient(to right, #4caf50, #ffeb3b, #f44336); border-radius: 12px;">
+                    <div style="position: absolute; left: 20%; top: -55px; font-weight: bold; font-size: 0.85rem; color: #2A9D8F; transform: translateX(-50%); white-space: nowrap; text-align: center;">Closed Excl. PH / Stack #4810<br>$577 &ndash; $590/SF</div>
+                    <div style="position: absolute; left: 20%; top: -20px; height: calc(100% + 20px); width: 2px; background: #2A9D8F;"></div>
+                    <div style="position: absolute; left: 37%; top: 32px; font-weight: bold; font-size: 0.85rem; color: #000; transform: translateX(-50%); white-space: nowrap; text-align: center;">Corridor Closed (24)<br>$621/SF</div>
+                    <div style="position: absolute; left: 37%; top: 0px; height: calc(100% + 25px); width: 2px; background: #000;"></div>
+                    <div style="position: absolute; left: 71%; top: -55px; font-weight: bold; font-size: 0.9rem; color: #c62828; transform: translateX(-50%); white-space: nowrap; text-align: center;">888 Biscayne #5010 (Subject)<br>$697/SF</div>
+                    <div style="position: absolute; left: 71%; top: -20px; height: calc(100% + 20px); width: 3px; background: #c62828;"></div>
+                    <div style="position: absolute; left: 81%; top: 32px; font-weight: bold; font-size: 0.85rem; color: #000; transform: translateX(-50%); white-space: nowrap; text-align: center;">Marina Blue Active Avg (9)<br>$718/SF</div>
+                    <div style="position: absolute; left: 81%; top: 0px; height: calc(100% + 25px); width: 2px; background: #000;"></div>
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem;">
+                <h3 style="font-family: 'Georgia', serif; font-size: 1.4rem; margin-bottom: 1rem; color: #012143; text-transform: uppercase; font-weight: 600; letter-spacing: 1px;">Marina Blue In-Building 2BD Competition &amp; Closed Sales + Corridor Benchmarks</h3>
+                <div style="width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 1rem;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.93rem; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-radius: 8px; overflow: hidden;">
+                        <thead>
+                            <tr style="background: #012143; color: #ffffff;">
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Building / Unit</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Price</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">$/SqFt</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Beds/Baths</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Living SF</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">HOA / View</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: #fdfaf0; border-bottom: 2px solid #e0d5b5;">
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 700; color: #b78a30;">888 Biscayne Blvd #5010 (Marina Blue &mdash; Subject)</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 700; color: #000;">$875,000</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 700; color: #c62828;">$697/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,255</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,289 / East Bay Skyloft</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 700; color: #b78a30;">Active (61 DOM)</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">888 Biscayne Blvd #5404 (Marina Blue)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,912,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,150/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2.5</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,663</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,705 / Waterfront</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">888 Biscayne Blvd #2409 (Marina Blue)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,100,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$831/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2.5</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,323</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,359 / Waterfront</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">888 Biscayne Blvd #4712 (Marina Blue)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$975,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$740/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,318</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,354 / Waterfront</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">888 Biscayne Blvd #3001 (Marina Blue)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$860,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$654/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,315</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,415 / Waterfront</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">888 Biscayne Blvd #2904 (Marina Blue)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$849,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$703/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,208</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,240 / Waterfront</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">888 Biscayne Blvd #2812 (Marina Blue)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$785,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$596/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,318</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,354 / Waterfront</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">888 Biscayne Blvd #2101 (Marina Blue)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$745,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$567/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,315</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,351 / City-Bay</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">888 Biscayne Blvd #5508 (Marina Blue PH)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,260,000 <span style='font-size:0.8rem;color:#888;'>(List $1.35M)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$945/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,333</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,370 / Waterfront</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 11/25/2026</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">888 Biscayne Blvd #2009 (Marina Blue)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$795,000 <span style='font-size:0.8rem;color:#888;'>(List $820K)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$601/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2.5</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,323</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,359 / Waterfront</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 11/18/2026</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">888 Biscayne Blvd #4212 (Marina Blue)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$793,000 <span style='font-size:0.8rem;color:#888;'>(List $775K)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$602/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,318</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,418 / Waterfront</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 06/26/2025</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">888 Biscayne Blvd #4810 (Exact -10 Stack Match)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$740,000 <span style='font-size:0.8rem;color:#888;'>(List $775K)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$590/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2.5</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,255</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,350 / East Bay</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 07/15/2025</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">888 Biscayne Blvd #4001 (Marina Blue)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$725,000 <span style='font-size:0.8rem;color:#888;'>(List $730K)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$551/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,315</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,415 / City-Bay</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 11/19/2026</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">900 Biscayne Blvd #3008 (Neighbor &bull; 0.1 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$965,000 <span style='font-size:0.8rem;color:#888;'>(List $975K)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$666/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,450</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,875 / Bay</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 12/22/2025</td>
+                            </tr>
+                            <tr style="background: #f9f9f9;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">1100 Biscayne Blvd #4502 (Marquis &bull; 0.2 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$920,000 <span style='font-size:0.8rem;color:#888;'>(List $950K)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$591/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,557</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,984 / Bay</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 06/30/2026</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.92rem; color: #555;">
+                    <em><strong>Key Market Takeaway:</strong> Excluding penthouse #5508 ($1.26M), 14 closed 2BD residences in Marina Blue averaged <strong>$744,500 ($577/SqFt)</strong>, with exact stack-mate <strong>#4810</strong> closing at <strong>$740,000 ($590/SqFt)</strong> and Nov 2026 closings at <strong>$725K&ndash;$795K</strong>. Closing an as-is cash deal in the upper-$700s to low-$800s captures a clear 50th-floor Skyloft premium without spending out-of-pocket on renovations.</em>
+                </p>
+            </div>
+        </section>
+
+        <!-- 05: Strategic Roadmap -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                05 &mdash; Strategic Roadmap &amp; Positioning Plan
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Actionable Roadmap to Close Current Cash Negotiations or Pivot Turnkey</span>
+            </h2>
+            <div class="recommendation-box">
+                <h3>Recommended Next Steps for 888 Biscayne Blvd, Unit 5010</h3>
+                <ul class="recommendation-list">
+                    <li><strong>1. Target an As-Is Cash Closing Between $765,000 and $810,000 ($610 &ndash; $645/SF):</strong> Securing a clean cash closing in this range achieves a strong premium over exact same-stack #4810 ($740K) and #4001 ($725K Nov 2026), avoids renovation outlays, and saves ~$1,900+/month in HOA and tax carry.</li>
+                    <li><strong>2. Leverage the $725,000 Verbal Bidder as Written Backup:</strong> Invite the verbal prospect to submit a formal written backup offer (guiding toward $760K&ndash;$780K) to create real urgency and strengthen counter-offer leverage with the active cash buyer.</li>
+                    <li><strong>3. Contingent Plan (If Cash Negotiations Stall): Execute Karina&rsquo;s Painting &amp; Handyman Quotes Immediately:</strong> A ~$4K&ndash;$7K fresh paint and punch-list refresh eliminates the &ldquo;needs too much work&rdquo; objection that stopped two buyers, unlocking turnkey comps toward <strong>$799,000&ndash;$825,000 ($637&ndash;$657/SF)</strong>.</li>
+                    <li><strong>4. Refresh Public Portal Header &amp; Spotlight Low HOA Advantage:</strong> Remove the outdated &ldquo;Coming Soon&rdquo; tag on the weekly portal and highlight the 1-of-6 unobstructed east Skyloft exposure plus $310&ndash;$695/mo HOA savings vs. 900 Biscayne and Marquis.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 06: Audience Geography & Source -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                06 &mdash; Audience Geography &amp; Source
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Buyer Origin &amp; Syndication Breakdown (6 Compass Insights PDFs: Oct 19 &ndash; Dec 13, 2026)</span>
+            </h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; margin-bottom: 2rem;">
+                <div>
+                    <h3 style="font-family: 'Georgia', serif; font-size: 1.4rem; margin-bottom: 1rem; color: #012143;">Top Traffic Sources</h3>
+                    <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Other Syndication Portals</span>
+                            <span style="font-weight: 700; color: #012143;">48.6% (279 Views)</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Compass.com</span>
+                            <span style="font-weight: 700; color: #012143;">27.2% (156 Views)</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Zillow</span>
+                            <span style="font-weight: 700; color: #012143;">16.9% (97 Views)</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Realtor.com</span>
+                            <span style="font-weight: 700; color: #012143;">6.1% (35 Views)</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Trulia</span>
+                            <span style="font-weight: 700; color: #012143;">1.2% (7 Views)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 style="font-family: 'Georgia', serif; font-size: 1.4rem; margin-bottom: 1rem; color: #012143;">Top Viewing Cities (Cumulative Weighted Share)</h3>
+                    <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Miami, FL</span>
+                            <span style="font-weight: 700; color: #012143;">47.5%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Miami Beach, FL</span>
+                            <span style="font-weight: 700; color: #012143;">7.0%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Apopka, FL</span>
+                            <span style="font-weight: 700; color: #012143;">4.8%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Queens, NY</span>
+                            <span style="font-weight: 700; color: #012143;">4.0%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Dumfries, VA</span>
+                            <span style="font-weight: 700; color: #012143;">3.6%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Raleigh, NC</span>
+                            <span style="font-weight: 700; color: #012143;">3.5%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Las Vegas, NV</span>
+                            <span style="font-weight: 700; color: #012143;">3.0%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">New York, NY</span>
+                            <span style="font-weight: 700; color: #012143;">2.8%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Dallas, TX</span>
+                            <span style="font-weight: 700; color: #012143;">2.4%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Wellesley, MA</span>
+                            <span style="font-weight: 700; color: #012143;">2.4%</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Leaflet Interactive Map -->
+            <h3 style="font-family: 'Georgia', serif; font-size: 1.4rem; margin-bottom: 1rem; color: #012143;">Interactive Viewing Heatmap</h3>
+            <div id="map" style="width: 100%; height: 400px; border-radius: 8px; border: 1px solid #E0E0E0; box-shadow: 0 4px 6px rgba(0,0,0,0.05); z-index: 1;"></div>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    if (!document.getElementById('leaflet-css')) {
+                        var link = document.createElement('link');
+                        link.id = 'leaflet-css';
+                        link.rel = 'stylesheet';
+                        link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+                        document.head.appendChild(link);
+
+                        var script = document.createElement('script');
+                        script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+                        script.onload = initMap;
+                        document.head.appendChild(script);
+                    } else {
+                        initMap();
+                    }
+
+                    function initMap() {
+                        var map = L.map('map').setView([33.5, -90.0], 4);
+
+                        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+                            attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+                            maxZoom: 20
+                        }).addTo(map);
+
+                        var cities = [
+                            { name: "Miami, FL", lat: 25.7617, lon: -80.1918, views: "47.5%", radius: 19 },
+                            { name: "Miami Beach, FL", lat: 25.7907, lon: -80.13, views: "7.0%", radius: 10 },
+                            { name: "Apopka, FL", lat: 28.6934, lon: -81.5322, views: "4.8%", radius: 8 },
+                            { name: "Queens, NY", lat: 40.7282, lon: -73.7949, views: "4.0%", radius: 8 },
+                            { name: "Dumfries, VA", lat: 38.5676, lon: -77.328, views: "3.6%", radius: 8 },
+                            { name: "Raleigh, NC", lat: 35.7796, lon: -78.6382, views: "3.5%", radius: 8 },
+                            { name: "Las Vegas, NV", lat: 36.1699, lon: -115.1398, views: "3.0%", radius: 6 },
+                            { name: "New York, NY", lat: 40.7128, lon: -74.006, views: "2.8%", radius: 6 },
+                            { name: "Dallas, TX", lat: 32.7767, lon: -96.797, views: "2.4%", radius: 6 },
+                            { name: "Wellesley, MA", lat: 42.2968, lon: -71.2924, views: "2.4%", radius: 6 }
+                        ];
+
+                        cities.forEach(function(city) {
+                            L.circleMarker([city.lat, city.lon], {
+                                radius: city.radius,
+                                fillColor: "#012143",
+                                color: "#012143",
+                                weight: 1,
+                                opacity: 1,
+                                fillOpacity: 0.65
+                            })
+                            .bindPopup('<b>' + city.name + '</b><br>Share of Views: ' + city.views)
+                            .addTo(map);
+                        });
+                    }
+                });
+            </script>
+        </section>
+    </main>
+
+    <footer>
+        <div class="agent-contact">
+            <p><strong>Karina Reyes</strong> | Licensed Real Estate Advisor</p>
+            <p>Compass One | (786) 554-0814 | karina.reyes@compass.com</p>
+        </div>
+        <div class="footer-note">
+            Generated on December 16, 2026. Internal Market &amp; Comp Analysis Report (Not Linked on Public Owner Portal).
+        </div>
+    </footer>
+</body>
+</html>

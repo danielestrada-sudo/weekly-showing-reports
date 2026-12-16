@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Analysis | 8320 SW 66th St</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #002244;
+            --accent: #2A9D8F;
+            --bg-light: #FFFFFF;
+            --card-bg: #FFFFFF;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border: #E0E0E0;
+            --gradient: linear-gradient(135deg, #002244 0%, #004488 100%);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --danger: #E76F51;
+            --warning: #F4A261;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--card-bg);
+            padding: 2rem 5%;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .property-title h1 {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .property-title h2 {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .property-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--accent);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        main {
+            padding: 3rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .report-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .report-section h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #F8F9FA;
+            border: 1px solid #E0E0E0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .stat-card.danger {
+            border-left-color: var(--danger);
+        }
+
+        .stat-card.warning {
+            border-left-color: var(--warning);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .feedback-list {
+            list-style: none;
+        }
+
+        .feedback-item {
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .feedback-item:last-child {
+            border-bottom: none;
+        }
+
+        .feedback-category {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.45rem;
+            display: inline-block;
+            background: rgba(42, 157, 143, 0.1);
+            color: var(--accent);
+            padding: 0.2rem 0.8rem;
+            border-radius: 99px;
+            font-size: 0.85rem;
+        }
+
+        .feedback-category.alert {
+            background: rgba(231, 111, 81, 0.12);
+            color: #c62828;
+        }
+
+        .recommendation-box {
+            background: linear-gradient(135deg, rgba(0, 34, 68, 0.05) 0%, rgba(42, 157, 143, 0.05) 100%);
+            border: 1px solid rgba(42, 157, 143, 0.25);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .recommendation-box h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .recommendation-list {
+            padding-left: 1.5rem;
+        }
+
+        .recommendation-list li {
+            margin-bottom: 1rem;
+        }
+
+        .recommendation-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .cycle-comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .cycle-card {
+            background: #F8F9FA;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .cycle-card h4 {
+            color: var(--primary);
+            font-size: 1.05rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .cycle-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.4rem 0;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed rgba(0,0,0,0.06);
+        }
+
+        .cycle-row:last-child {
+            border-bottom: none;
+        }
+
+        footer {
+            margin-top: 5rem;
+            padding: 3rem 5%;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .agent-contact {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-note {
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; text-align: center; gap: 1rem; }
+            .property-meta { justify-content: center; flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <div class="property-title">
+                <h1>Market &amp; Comp Analysis</h1>
+                <h2>8320 SW 66th St &mdash; Glenvar Heights Custom Estate Land</h2>
+            </div>
+            <div class="property-meta">
+                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Glenvar Heights &bull; Miami, FL 33143</span>
+                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> 133 Days on Market (Updated Dec 14, 2026 &bull; Off-MLS / Compass Coming Soon)</span>
+                <span><strong>Vacant Land</strong> | 38,328 SqFt Rectangular Lot (0.88 Acres) | Asking: <strong>$1,950,000 ($50.88/Lot SF)</strong> | 2 Ponds + Mature Mahogany &amp; Oak Trees | Owner Subdividing</span>
+            </div>
+            <a href="index.html" class="back-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Back to Progress Report
+            </a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 01: Showing & Pipeline Activity -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                01 &mdash; Showing &amp; Pipeline Activity
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Buyer &amp; Builder Tour Trajectory (Weeks 1 &ndash; 25 | 133-Day Milestone Review)</span>
+            </h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; text-align: center; margin-bottom: 2.5rem;">
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">7</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Total Physical Showings</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">133</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Days on Market (Off-MLS)</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">792</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Cumulative Online Views</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">0</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Formal Offers Received</div>
+                </div>
+            </div>
+
+            <div class="cycle-comparison-grid">
+                <div class="cycle-card">
+                    <h4>Initial Off-Market Launch (Jun 15 &ndash; Aug 9, 2026)</h4>
+                    <div class="cycle-row"><span>Period Elapsed:</span><strong>8 Weeks</strong></div>
+                    <div class="cycle-row"><span>Compass PDF Views:</span><strong>404 Views (115/wk peak -> 15/wk)</strong></div>
+                    <div class="cycle-row"><span>Traffic Channel:</span><strong>100% Compass-Only (Off-MLS)</strong></div>
+                    <div class="cycle-row"><span>Market Takeaway:</span><strong>Initial agent buzz faded without MLS feeds</strong></div>
+                </div>
+                <div class="cycle-card">
+                    <h4>Builder &amp; Tree-Survey Inquiries (Aug 17 &ndash; Oct 18, 2026)</h4>
+                    <div class="cycle-row"><span>Period Elapsed:</span><strong>9 Weeks</strong></div>
+                    <div class="cycle-row"><span>Compass PDF Views:</span><strong>229 Views (59/wk during social ad)</strong></div>
+                    <div class="cycle-row"><span>Key Showings:</span><strong>2 High-Intent Builder / Family Visits</strong></div>
+                    <div class="cycle-row"><span>Feedback Theme:</span><strong>Loved lot; paused to verify tree survey</strong></div>
+                </div>
+                <div class="cycle-card" style="border-left: 4px solid #c62828; background: #fff8f6;">
+                    <h4>Late-Autumn Slowdown (Nov 9 &ndash; Dec 13, 2026)</h4>
+                    <div class="cycle-row"><span>Period Elapsed:</span><strong>5 Weeks (133 Total DOM)</strong></div>
+                    <div class="cycle-row"><span>Compass PDF Views:</span><strong>88 Views (7 views Dec 7&ndash;13; 71% agents)</strong></div>
+                    <div class="cycle-row"><span>Recent Showings:</span><strong>1 Visit (Nov 30&ndash;Dec 6 running numbers)</strong></div>
+                    <div class="cycle-row"><span>Critical Signal:</span><strong>Off-MLS buyer pool exhausted; 0 offers</strong></div>
+                </div>
+            </div>
+
+            <p style="font-size: 1.05rem; color: #333; margin-top: 1.5rem; margin-bottom: 1rem;">
+                <strong>Executive Summary:</strong> Over 133 Days on Market as an off-MLS Compass listing at <strong>$1,950,000 ($50.88/Lot SqFt)</strong>, <strong>8320 SW 66th St</strong> has accumulated <strong>792 online views</strong>, <strong>120,051 opened marketing emails</strong>, <strong>2,453 social media views</strong>, and <strong>7 physical lot visits</strong>. Visitors consistently praise the lush, park-like 0.88-acre setting, two ponds, and mature oak/mahogany canopy, with prospective buyers bringing contractors and reviewing tree surveys. However, three structural bottlenecks explain why zero offers have materialized: (1) <strong>100% of tracked views originate on Compass alone</strong> with zero public MLS, Zillow, or Realtor.com land-search visibility, starving traffic down to 7 views/week; (2) ongoing subdivision and protected tree-canopy unknowns increase perceived permitting risk for cash builders; and (3) immediate 0.1&ndash;0.4 mile Glenvar Heights / Sunkist Estates large-lot teardowns (often 41,818&ndash;50,094 SF with existing structures) have closed at a median of <strong>$45.91/Lot SqFt</strong>, while a 37,462 SF active competitor sits just 0.3 miles away at <strong>$1,490,000 ($39.77/Lot SF)</strong>.
+            </p>
+        </section>
+
+        <!-- 02: Digital Performance -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                02 &mdash; Digital Performance &amp; Marketing Reach
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Aggregated Multi-Channel Campaign Metrics (Jun 15 &ndash; Dec 13, 2026)</span>
+            </h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; text-align: center; margin-bottom: 2rem;">
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">792</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Cumulative Listing Views</div>
+                    <div style="font-size: 0.8rem; color: #666; margin-top: 0.25rem;">100% Compass Network (22 Weekly PDFs: 721 Views)</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">120,051</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Cumulative Emails Sent (Opened)</div>
+                    <div style="font-size: 0.8rem; color: #666; margin-top: 0.25rem;">25+ Weeks of Broker &amp; Buyer Campaigns</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">2,453</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Cumulative Social Media Views</div>
+                    <div style="font-size: 0.8rem; color: #666; margin-top: 0.25rem;">Includes Sept 28&ndash;Oct 4 Targeted Ad Campaign</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03: Buyer Sentiment & Feedback -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                03 &mdash; Buyer Sentiment &amp; Feedback Analysis
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Prospect Objections &amp; Complete Chronological Showing Log</span>
+            </h2>
+
+            <ul class="feedback-list" style="margin-bottom: 2.5rem;">
+                <li class="feedback-item">
+                    <div class="feedback-category alert">1. Off-MLS Syndication Bottleneck (100% Compass-Only Traffic)</div>
+                    <p>Because the parcel remains off-MLS, Zillow, Realtor.com, Trulia, and custom-builder MLS auto-alerts contribute <strong>0% of traffic</strong>. Weekly views have dropped from 115/week in June to just <strong>7 views (71% agents)</strong> during Dec 7&ndash;13.</p>
+                </li>
+                <li class="feedback-item">
+                    <div class="feedback-category alert">2. Tree Survey &amp; Buildable Envelope Uncertainty</div>
+                    <p>During Sept 21&ndash;27, buyers loved the lot but specifically paused to review the tree survey to verify whether protected mahogany and oak trees restrict their planned custom estate footprint.</p>
+                </li>
+                <li class="feedback-item">
+                    <div class="feedback-category alert">3. Active Subdivision &amp; Cash-Only Underwriting Friction</div>
+                    <p>Ongoing subdivision paperwork and Cash-only financing terms narrow the buyer pool strictly to experienced spec builders and cash end-users, who underwrite raw vacant land (with no utility/impact-fee credits from an existing home) more conservatively than teardown lots.</p>
+                </li>
+                <li class="feedback-item">
+                    <div class="feedback-category">4. Genuine Site Appeal &amp; Contractor-Backed Interest</div>
+                    <p>Every visitor who walked the land responded positively to the quiet street, privacy, and ponds&mdash;including a Sept 14&ndash;20 family planning a second visit with their contractor and a Nov 30&ndash;Dec 6 prospect currently running development numbers.</p>
+                </li>
+            </ul>
+
+            <h3 style="font-family: 'Georgia', serif; font-size: 1.35rem; margin-bottom: 1rem; color: #012143;">Chronological Verbatim Feedback Log (5 Entries)</h3>
+            <div style="background: #F8F9FA; border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; max-height: 520px; overflow-y: auto;">
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Dec 7 - Dec 13, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;No showings took place last week.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Nov 30 - Dec 6, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;1 person visited the lot last week. They are currently running numbers and thinking over the opportunity.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Sept 28 - Oct 4, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;No showings last week. Social media advertising campaign generated 168 views.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Sept 21 - Sept 27, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;One showing last week. The buyers really liked the lot and are reviewing the tree survey we provided to confirm whether they can build what they have planned.&quot;</p>
+                </div>
+                <div style="">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Sep 14 - Sep 20, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;One family toured the property last week and responded very positively. They plan to submit an offer and expect to return this week for a second showing with their contractor.&quot;</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04: Market Intelligence & Direct Competition -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                04 &mdash; Market Intelligence &amp; Direct Competition
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">0.1 &ndash; 1.0 Mile Glenvar Heights / Sunkist Estates Large-Lot (&ge;28,000 SF) MLS Analysis</span>
+            </h2>
+
+            <div class="stats-grid">
+                <div class="stat-card danger">
+                    <div class="stat-label">Subject Vacant Land (Asking)</div>
+                    <div class="stat-value">$1,950,000</div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;"><strong>$50.88 / Lot SqFt</strong> &bull; 38,328 SF Lot (0.88 Acres) &bull; Raw Land (No Structure)</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Active Older / Land Comps (4)</div>
+                    <div class="stat-value">$2,183,750</div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;"><strong>$61.03 / Lot SqFt</strong> Avg &bull; Direct 0.3 mi Competitor at <strong>$1,490,000 ($39.77/Lot SF)</strong></p>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-label">Closed Land / Teardown Comps (15)</div>
+                    <div class="stat-value">$1,932,133</div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;"><strong>$47.36 / Lot SF</strong> Avg (Med <strong>$45.91/Lot SF</strong>) &bull; Finished New Builds (6): <strong>$4.68M ($864/LA SF)</strong></p>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; margin-bottom: 3.5rem; padding: 1rem;">
+                <p style="font-weight: 600; margin-bottom: 4.5rem;">Land Value Market Position Visualizer ($/Lot SqFt Range: $35 &ndash; $68 / Lot SqFt)</p>
+                <div style="position: relative; width: 100%; height: 24px; background: linear-gradient(to right, #4caf50, #ffeb3b, #f44336); border-radius: 12px;">
+                    <div style="position: absolute; left: 15%; top: -55px; font-weight: bold; font-size: 0.85rem; color: #2A9D8F; transform: translateX(-50%); white-space: nowrap; text-align: center;">Direct Active Comp<br>$39.77/Lot SF</div>
+                    <div style="position: absolute; left: 15%; top: -20px; height: calc(100% + 20px); width: 2px; background: #2A9D8F;"></div>
+                    <div style="position: absolute; left: 36%; top: 32px; font-weight: bold; font-size: 0.85rem; color: #000; transform: translateX(-50%); white-space: nowrap; text-align: center;">Closed Land Med / Avg (15)<br>$45.91 &ndash; $47.36/Lot SF</div>
+                    <div style="position: absolute; left: 36%; top: 0px; height: calc(100% + 25px); width: 2px; background: #000;"></div>
+                    <div style="position: absolute; left: 50%; top: -55px; font-weight: bold; font-size: 0.9rem; color: #c62828; transform: translateX(-50%); white-space: nowrap; text-align: center;">8320 SW 66th (Subject)<br>$50.88/Lot SF</div>
+                    <div style="position: absolute; left: 50%; top: -20px; height: calc(100% + 20px); width: 3px; background: #c62828;"></div>
+                    <div style="position: absolute; left: 80%; top: 32px; font-weight: bold; font-size: 0.85rem; color: #000; transform: translateX(-50%); white-space: nowrap; text-align: center;">Active Land/Older Avg (4)<br>$61.03/Lot SF</div>
+                    <div style="position: absolute; left: 80%; top: 0px; height: calc(100% + 25px); width: 2px; background: #000;"></div>
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem;">
+                <h3 style="font-family: 'Georgia', serif; font-size: 1.4rem; margin-bottom: 1rem; color: #012143; text-transform: uppercase; font-weight: 600; letter-spacing: 1px;">Direct Large-Lot Land &amp; Teardown Comps + New-Build Exit Benchmarks</h3>
+                <div style="width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 1rem;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.93rem; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-radius: 8px; overflow: hidden;">
+                        <thead>
+                            <tr style="background: #012143; color: #ffffff;">
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Address / Subdivision</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Price</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">$/Lot SqFt</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Lot SqFt</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Existing LA / Built</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: #fdfaf0; border-bottom: 2px solid #e0d5b5;">
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 700; color: #b78a30;">8320 SW 66th St (Glenvar Heights &mdash; Subject)</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 700; color: #000;">$1,950,000</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 700; color: #c62828;">$50.88/Lot SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">38,328 SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">Vacant Land (Subdividing)</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 700; color: #b78a30;">Off-MLS (133 DOM)</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">8603 SW 68th St Rd (Sunset View &bull; 0.3 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,490,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$39.77/Lot SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">37,462 SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2,393 SF / 1960</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active (Direct Cap)</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">7525 Sunset Dr (Glenvar Heights &bull; 0.9 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$2,250,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$60.13/Lot SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">37,418 SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">3,264 SF / 1950</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">6301 SW 75th Ave (West Hardee &bull; 0.9 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$2,395,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$65.69/Lot SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">36,460 SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,426 SF / 1953</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">8458 Miller Dr (Sunkist Estates &bull; 0.6 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$2,600,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$78.54/Lot SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">33,106 SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2,728 SF / 1950</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">6801 SW 82nd Ave (Glenvar Heights &bull; 0.2 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,950,000 <span style='font-size:0.8rem;color:#888;'>(List $1.975M)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$44.77/Lot SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">43,560 SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,888 SF / 1960</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 10/16/2026</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">6539 SW 84th Ave (Sunkist Estates &bull; 0.1 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$2,000,000 <span style='font-size:0.8rem;color:#888;'>(List $2.475M)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$45.91/Lot SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">43,560 SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2,309 SF / 1950</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 08/03/2026</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">8390 SW 64th St (Sunkist Estates &bull; 0.1 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$2,000,000 <span style='font-size:0.8rem;color:#888;'>(List $2.100M)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$47.83/Lot SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">41,818 SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,556 SF / 1948</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 05/29/2026</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">6031 SW 82nd Ave (Sunkist Estates &bull; 0.4 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,987,000 <span style='font-size:0.8rem;color:#888;'>(List $2.250M)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$39.67/Lot SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">50,094 SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,965 SF / 1949</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 03/16/2026</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">8325 SW 68th St (Ranch Acre Homes &bull; 0.1 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,650,000 <span style='font-size:0.8rem;color:#888;'>(List $1.750M)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$43.04/Lot SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">38,333 SF (Match)</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,527 SF / 1950</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 06/30/2025</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">6650 SW 85th Ave (Sunset View &bull; 0.2 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,590,000 <span style='font-size:0.8rem;color:#888;'>(List $1.749M)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$32.59/Lot SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">48,787 SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,890 SF / 1956</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 12/10/2025</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">8200 Sunset Dr (Posigian Sub &bull; 0.4 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,355,000 <span style='font-size:0.8rem;color:#888;'>(List $1.595M)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$37.03/Lot SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">36,590 SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,306 SF / 1937</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 03/10/2026</td>
+                            </tr>
+                            <tr style="background: #eef8f6; border-bottom: 1px solid #cceae4;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">7110 SW 82nd Ave (Sunset Paradise &bull; 0.3 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #2A9D8F;">$4,400,000 <span style='font-size:0.8rem;color:#666;'>(Exit Benchmark)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$879/LA SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">33,018 SF Lot</td>
+                                <td style="padding: 0.95rem 1.1rem;">5,006 SF / 2025 Build</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 700; color: #2A9D8F;">Sold 01/15/2026</td>
+                            </tr>
+                            <tr style="background: #eef8f6; border-bottom: 1px solid #cceae4;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">7612 SW 83rd Ct (Sunset Vistas &bull; 0.6 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #2A9D8F;">$5,553,146 <span style='font-size:0.8rem;color:#666;'>(Exit Benchmark)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$923/LA SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">33,977 SF Lot</td>
+                                <td style="padding: 0.95rem 1.1rem;">6,017 SF / 2026 Build</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 700; color: #2A9D8F;">Sold 05/21/2026</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.92rem; color: #555;">
+                    <em><strong>Key Market Takeaway:</strong> While 15 older large-lot teardowns closed at an average of <strong>$1,932,133 ($47.36/Lot SF)</strong>, the immediate 0.1-mile exact size match (<strong>8325 SW 68th St</strong>, 38,333 SF with an existing 1,527 SF house) closed at <strong>$1,650,000 ($43.04/Lot SF)</strong>, and recent $1.95M&ndash;$2.0M closings (6801 SW 82nd Ave &amp; 6539 SW 84th Ave) carried full 43,560 SF (1-acre) lots with existing homes. Meanwhile, custom new construction on smaller 32k&ndash;35k SF lots in this exact pocket sells between <strong>$4.40M and $7.30M ($864/LA SF avg)</strong>, proving strong end-value upside once the land basis and permitting clarity align.</em>
+                </p>
+            </div>
+        </section>
+
+        <!-- 05: Strategic Roadmap -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                05 &mdash; Strategic Roadmap &amp; Positioning Plan
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Actionable Recommendations to Unlock a Builder or End-User Contract</span>
+            </h2>
+            <div class="recommendation-box">
+                <h3>Recommended Next Steps for 8320 SW 66th St</h3>
+                <ul class="recommendation-list">
+                    <li><strong>1. Launch Full Public MLS Syndication Immediately:</strong> Transition off Compass-only Coming Soon onto the public MLS (Vacant Land category) to unlock Zillow, Realtor.com, Redfin, and automated builder/land investor alerts&mdash;reversing the 7-views/week traffic drought.</li>
+                    <li><strong>2. Publish a &ldquo;Builder-Ready Due Diligence Packet&rdquo;:</strong> Provide a clean downloadable folder containing the certified boundary &amp; tree survey (highlighting the clear buildable envelope), Miami-Dade zoning/setback summary, subdivision status timeline, and water/sewer/electrical utility connection specs.</li>
+                    <li><strong>3. Align Land Basis to $1,695,000 &ndash; $1,795,000 ($44.22 &ndash; $46.83/Lot SF):</strong> Positioning just under $1.80M aligns directly with the <strong>$45.91/Lot SF</strong> closed median, neutralizes the $1.49M competitor at 8603 SW 68th St Rd, and accounts for the fact that buyers must fund raw-land utility tie-ins without an existing structure.</li>
+                    <li><strong>4. Direct Spec-Builder &amp; Custom-Home Architect Outreach:</strong> Package the <strong>$4.40M&ndash;$7.30M</strong> finished-estate exit comps within 0.3&ndash;1.0 miles (a 2.5x&ndash;4.0x land-to-exit value ratio) and pitch directly to active Glenvar Heights / Pinecrest custom builders.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 06: Audience Geography & Source -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                06 &mdash; Audience Geography &amp; Source
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Buyer Origin &amp; Syndication Breakdown (22 Compass Insights PDFs: Jun 15 &ndash; Dec 13, 2026)</span>
+            </h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; margin-bottom: 2rem;">
+                <div>
+                    <h3 style="font-family: 'Georgia', serif; font-size: 1.4rem; margin-bottom: 1rem; color: #012143;">Top Traffic Sources</h3>
+                    <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Compass.com (Off-MLS Exclusive)</span>
+                            <span style="font-weight: 700; color: #012143;">100.0% (721 Views)</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Zillow / Realtor.com / Trulia</span>
+                            <span style="font-weight: 700; color: #012143;">0.0% (Not Yet Syndicated)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 style="font-family: 'Georgia', serif; font-size: 1.4rem; margin-bottom: 1rem; color: #012143;">Top Viewing Cities (Cumulative Weighted Share)</h3>
+                    <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Miami, FL</span>
+                            <span style="font-weight: 700; color: #012143;">39.7%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Hialeah, FL</span>
+                            <span style="font-weight: 700; color: #012143;">6.4%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Los Angeles, CA</span>
+                            <span style="font-weight: 700; color: #012143;">3.8%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Pompano Beach, FL</span>
+                            <span style="font-weight: 700; color: #012143;">2.8%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Hollywood, FL</span>
+                            <span style="font-weight: 700; color: #012143;">2.6%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Miami Beach, FL</span>
+                            <span style="font-weight: 700; color: #012143;">2.2%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Atlanta, GA</span>
+                            <span style="font-weight: 700; color: #012143;">1.7%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Dallas, TX</span>
+                            <span style="font-weight: 700; color: #012143;">1.6%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Fort Lauderdale, FL</span>
+                            <span style="font-weight: 700; color: #012143;">1.4%</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Leaflet Interactive Map -->
+            <h3 style="font-family: 'Georgia', serif; font-size: 1.4rem; margin-bottom: 1rem; color: #012143;">Interactive Viewing Heatmap</h3>
+            <div id="map" style="width: 100%; height: 400px; border-radius: 8px; border: 1px solid #E0E0E0; box-shadow: 0 4px 6px rgba(0,0,0,0.05); z-index: 1;"></div>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    if (!document.getElementById('leaflet-css')) {
+                        var link = document.createElement('link');
+                        link.id = 'leaflet-css';
+                        link.rel = 'stylesheet';
+                        link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+                        document.head.appendChild(link);
+
+                        var script = document.createElement('script');
+                        script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+                        script.onload = initMap;
+                        document.head.appendChild(script);
+                    } else {
+                        initMap();
+                    }
+
+                    function initMap() {
+                        var map = L.map('map').setView([30.0, -88.0], 4);
+
+                        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+                            attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+                            maxZoom: 20
+                        }).addTo(map);
+
+                        var cities = [
+                            { name: "Miami, FL", lat: 25.7617, lon: -80.1918, views: "39.7%", radius: 19 },
+                            { name: "Hialeah, FL", lat: 25.8576, lon: -80.2781, views: "6.4%", radius: 8 },
+                            { name: "Los Angeles, CA", lat: 34.0522, lon: -118.2437, views: "3.8%", radius: 8 },
+                            { name: "Pompano Beach, FL", lat: 26.2379, lon: -80.1248, views: "2.8%", radius: 6 },
+                            { name: "Hollywood, FL", lat: 26.0112, lon: -80.1495, views: "2.6%", radius: 6 },
+                            { name: "Miami Beach, FL", lat: 25.7907, lon: -80.13, views: "2.2%", radius: 6 },
+                            { name: "Atlanta, GA", lat: 33.749, lon: -84.388, views: "1.7%", radius: 6 },
+                            { name: "Dallas, TX", lat: 32.7767, lon: -96.797, views: "1.6%", radius: 6 },
+                            { name: "Fort Lauderdale, FL", lat: 26.1224, lon: -80.1373, views: "1.4%", radius: 6 }
+                        ];
+
+                        cities.forEach(function(city) {
+                            L.circleMarker([city.lat, city.lon], {
+                                radius: city.radius,
+                                fillColor: "#012143",
+                                color: "#012143",
+                                weight: 1,
+                                opacity: 1,
+                                fillOpacity: 0.65
+                            })
+                            .bindPopup('<b>' + city.name + '</b><br>Share of Views: ' + city.views)
+                            .addTo(map);
+                        });
+                    }
+                });
+            </script>
+        </section>
+    </main>
+
+    <footer>
+        <div class="agent-contact">
+            <p><strong>Joanna Jimenez</strong> | Licensed Real Estate Agent</p>
+            <p>Compass One | (305) 302-6384 | joanna.jimenez@compass.com</p>
+        </div>
+        <div class="footer-note">
+            Generated on December 16, 2026. Internal Market &amp; Comp Analysis Report (Not Linked on Public Owner Portal).
+        </div>
+    </footer>
+</body>
+</html>

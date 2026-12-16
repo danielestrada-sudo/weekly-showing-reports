@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Analysis | 6061 Collins Ave, Unit 5F</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #002244;
+            --accent: #2A9D8F;
+            --bg-light: #FFFFFF;
+            --card-bg: #FFFFFF;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border: #E0E0E0;
+            --gradient: linear-gradient(135deg, #002244 0%, #004488 100%);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --danger: #E76F51;
+            --warning: #F4A261;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--card-bg);
+            padding: 2rem 5%;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .property-title h1 {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .property-title h2 {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .property-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--accent);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        main {
+            padding: 3rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .report-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .report-section h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #F8F9FA;
+            border: 1px solid #E0E0E0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .stat-card.danger {
+            border-left-color: var(--danger);
+        }
+
+        .stat-card.warning {
+            border-left-color: var(--warning);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .feedback-list {
+            list-style: none;
+        }
+
+        .feedback-item {
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .feedback-item:last-child {
+            border-bottom: none;
+        }
+
+        .feedback-category {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.45rem;
+            display: inline-block;
+            background: rgba(42, 157, 143, 0.1);
+            color: var(--accent);
+            padding: 0.2rem 0.8rem;
+            border-radius: 99px;
+            font-size: 0.85rem;
+        }
+
+        .feedback-category.alert {
+            background: rgba(231, 111, 81, 0.12);
+            color: #c62828;
+        }
+
+        .recommendation-box {
+            background: linear-gradient(135deg, rgba(0, 34, 68, 0.05) 0%, rgba(42, 157, 143, 0.05) 100%);
+            border: 1px solid rgba(42, 157, 143, 0.25);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .recommendation-box h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .recommendation-list {
+            padding-left: 1.5rem;
+        }
+
+        .recommendation-list li {
+            margin-bottom: 1rem;
+        }
+
+        .recommendation-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .cycle-comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .cycle-card {
+            background: #F8F9FA;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .cycle-card h4 {
+            color: var(--primary);
+            font-size: 1.05rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .cycle-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.4rem 0;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed rgba(0,0,0,0.06);
+        }
+
+        .cycle-row:last-child {
+            border-bottom: none;
+        }
+
+        footer {
+            margin-top: 5rem;
+            padding: 3rem 5%;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .agent-contact {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-note {
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; text-align: center; gap: 1rem; }
+            .property-meta { justify-content: center; flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <div class="property-title">
+                <h1>Market &amp; Comp Analysis</h1>
+                <h2>6061 Collins Ave, Unit 5F &mdash; Le Trianon Oceanfront Condo</h2>
+            </div>
+            <div class="property-meta">
+                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Mid-Beach / Millionaire&rsquo;s Row &bull; Miami Beach, FL 33140</span>
+                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> 74 Days Current Cycle (Refreshed Oct 2026 &bull; 33 Tracked Weeks Since Apr 2026)</span>
+                <span><strong>MLS #A12099032</strong> | 2 Beds / 2 Baths | 1,524 SqFt LA | Direct Oceanfront &bull; 3 Balconies | HOA $1,782/mo | Built 1982 | Asking: <strong>$1,200,000 ($787/SqFt)</strong></span>
+            </div>
+            <a href="index.html" class="back-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Back to Progress Report
+            </a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 01: Showing & Pipeline Activity -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                01 &mdash; Showing &amp; Pipeline Activity
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Buyer Tour Engagement &amp; Showing Trajectory (33 Tracked Weeks | 74 DOM Current Cycle)</span>
+            </h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; text-align: center; margin-bottom: 2.5rem;">
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">27</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Total Physical Showings</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">74</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Days on Current Cycle</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">3,434</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Portal Views (6,165 Across 33 PDFs)</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">0</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Offers Received</div>
+                </div>
+            </div>
+
+            <div class="cycle-comparison-grid">
+                <div class="cycle-card">
+                    <h4>Spring / Summer Launch (Apr 20 &ndash; Jul 26, 2026)</h4>
+                    <div class="cycle-row"><span>Period Elapsed:</span><strong>14 Weeks</strong></div>
+                    <div class="cycle-row"><span>Compass PDF Views:</span><strong>3,535 Views (422/wk peak in May)</strong></div>
+                    <div class="cycle-row"><span>Showings:</span><strong>~17 Private Showings</strong></div>
+                    <div class="cycle-row"><span>Core Objections:</span><strong>~$150K interior reno + assessment + 2-yr work</strong></div>
+                </div>
+                <div class="cycle-card">
+                    <h4>Late-Summer &amp; Photo Refresh (Jul 27 &ndash; Oct 18)</h4>
+                    <div class="cycle-row"><span>Period Elapsed:</span><strong>11 Weeks</strong></div>
+                    <div class="cycle-row"><span>Compass PDF Views:</span><strong>1,981 Views (269-view spike post-refresh)</strong></div>
+                    <div class="cycle-row"><span>Showings:</span><strong>~7 Showings</strong></div>
+                    <div class="cycle-row"><span>Feedback Theme:</span><strong>Loved 3 balconies; balked at closed amenities</strong></div>
+                </div>
+                <div class="cycle-card" style="border-left: 4px solid #c62828; background: #fff8f6;">
+                    <h4>Current Cycle Stall (Oct 19 &ndash; Dec 13, 2026)</h4>
+                    <div class="cycle-row"><span>Period Elapsed:</span><strong>8 Weeks (74 DOM Current Cycle)</strong></div>
+                    <div class="cycle-row"><span>Compass PDF Views:</span><strong>646 Views (down to 55&ndash;76/wk)</strong></div>
+                    <div class="cycle-row"><span>Recent Showings:</span><strong>3 Completed + 2 Canceled (0 in 5 wks)</strong></div>
+                    <div class="cycle-row"><span>Cancel Reason:</span><strong>Ongoing building renovations deterred tours</strong></div>
+                </div>
+            </div>
+
+            <p style="font-size: 1.05rem; color: #333; margin-top: 1.5rem; margin-bottom: 1rem;">
+                <strong>Executive Summary:</strong> Across 33 tracked weeks since April 2026 (74 DOM on the refreshed Oct 2026 MLS cycle) at <strong>$1,200,000 ($787/SqFt)</strong>, <strong>6061 Collins Ave, Unit 5F</strong> has recorded <strong>3,434 portal views</strong> (6,165 across 33 Compass Insights PDFs), <strong>120,051 opened emails</strong>, <strong>3,629 social media views</strong>, <strong>27 showings</strong>, and <strong>0 offers</strong>. Buyer sentiment is remarkably consistent across all 24 feedback entries: prospects love the 1,524 SqFt layout, direct oceanfront view, and three balconies, but reject the <strong>compounding all-in cost</strong>&mdash;$1.20M asking + ~$150K interior renovation + building special assessment = <strong>$1.35M+ all-in</strong> while building amenities remain under construction. Critically, three other 2BD/2BA units inside Le Trianon are actively listed between <strong>$580,000 and $1,000,000 ($570/SqFt avg)</strong>, and same-era 1965&ndash;1988 oceanfront 2BD condos within 0.5 miles have closed at an average of <strong>$643,960 ($423/SqFt)</strong>.
+            </p>
+        </section>
+
+        <!-- 02: Digital Performance -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                02 &mdash; Digital Performance &amp; Marketing Reach
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Aggregated Multi-Channel Campaign Metrics (Apr 20 &ndash; Dec 13, 2026)</span>
+            </h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; text-align: center; margin-bottom: 2rem;">
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">3,434</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Tracked Portal Listing Views</div>
+                    <div style="font-size: 0.8rem; color: #666; margin-top: 0.25rem;">Zillow, Realtor.com, Compass, Trulia (33 PDFs: 6,165 Views)</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">120,051</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Cumulative Emails Sent (Opened)</div>
+                    <div style="font-size: 0.8rem; color: #666; margin-top: 0.25rem;">33 Weeks of Broker &amp; Coastal Buyer Campaigns</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">3,629</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Cumulative Social Media Views</div>
+                    <div style="font-size: 0.8rem; color: #666; margin-top: 0.25rem;">Property Reel &amp; Refreshed Listing Promotion</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03: Buyer Sentiment & Feedback -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                03 &mdash; Buyer Sentiment &amp; Feedback Analysis
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Prospect Objections &amp; Complete 24-Entry Chronological Showing Log</span>
+            </h2>
+
+            <ul class="feedback-list" style="margin-bottom: 2.5rem;">
+                <li class="feedback-item">
+                    <div class="feedback-category alert">1. Compounding &ldquo;Double Cost&rdquo; Objection (~$150K Renovation + Assessment)</div>
+                    <p>Buyers consistently cite the need to remodel the kitchen, floors, and baths (~$150K estimated by prospects) while simultaneously absorbing Le Trianon&rsquo;s ongoing assessment&mdash;pricing Unit 5F out of contention against turnkey $1.0M&ndash;$1.2M alternatives.</p>
+                </li>
+                <li class="feedback-item">
+                    <div class="feedback-category alert">2. Building Construction &amp; Amenity Closures Causing Pre-Tour Cancellations</div>
+                    <p>Two scheduled showings in the past 5 weeks (Nov 9&ndash;15 and Dec 7&ndash;13) <strong>canceled before viewing</strong> after discussing ongoing building renovations, echoing earlier feedback about closed pool/gym amenities and multi-year completion doubts.</p>
+                </li>
+                <li class="feedback-item">
+                    <div class="feedback-category alert">3. Severe In-Building Undercutting (0 Closings in Le Trianon)</div>
+                    <p>Three competing 2BD/2BA units in Le Trianon are actively asking <strong>$1,000,000 (#7D)</strong>, <strong>$830,000 (#12D)</strong>, and <strong>$580,000 (#23A)</strong>&mdash;averaging <strong>$803,333 ($570/SqFt)</strong>&mdash;putting Unit 5F nearly $400K above its own building average.</p>
+                </li>
+                <li class="feedback-item">
+                    <div class="feedback-category">4. Irreplaceable 1,524 SF / 3-Balcony Layout &amp; Presentation Discipline</div>
+                    <p>Unit 5F is larger than its in-building peers (1,524 SF vs. 1,393&ndash;1,415 SF) and has lower monthly HOA ($1,782 vs. $3,300&ndash;$4,936 on #12D/#23A). Keeping A/C pre-cooled and the unit odor-free (flagged Aug 3&ndash;9) protects every walkthrough.</p>
+                </li>
+            </ul>
+
+            <h3 style="font-family: 'Georgia', serif; font-size: 1.35rem; margin-bottom: 1rem; color: #012143;">Chronological Verbatim Feedback Log (24 Entries)</h3>
+            <div style="background: #F8F9FA; border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; max-height: 520px; overflow-y: auto;">
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Dec 7 - Dec 13, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;A showing was scheduled for last Monday; however, after discussing the ongoing building renovations, the prospective buyer decided not to move forward with the showing.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Nov 30 - Dec 6, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;No showings took place last week.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Nov 23 - Nov 29, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;No showings took place last week.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Nov 16 - Nov 22, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;No showings took place last week.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Nov 9 - Nov 15, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;One showing was scheduled for last Friday but was canceled after the agent and clients determined that the building was not the right fit.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Nov 2 - Nov 8, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;One private showing took place last week. The buyer appreciated the views and floor plan but felt the interior required more updating than he was willing to undertake.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Oct 26 - Nov 1, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;A couple relocating from New York toured the unit. Both praised the spacious floor plan, views, and three balconies, although one was more enthusiastic than the other. They felt the unit would require substantial updating and are still in the early stages of their search. Their agent requested the floor plan and HOA documents, which we provided for their review.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Oct 19 - Oct 25, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;We had one private showing last Thursday. The client mentioned throughout showing that he felt like the unit needed too much work. We are continuing to follow up with the agent for more feedback and any updates on potential interest.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Oct 12 - Oct 18, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;One showing last week. The buyer was discouraged by the amount of work needed in the building before even viewing the unit. He felt the property would require a significant additional investment, making it a pass for him.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Sept 28 - Oct 4, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;The listing was refreshed with new photos and updated pricing. No showings last week.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Sep 7 - Sep 13, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;Two private showings took place last week. The first client loved the building but felt the unit was overpriced and would require a significant investment to update. The second client liked the unit and view but was unsure about the Hilton pool deck proximity.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Aug 24 - Aug 30, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;Clients loved the 3 balconies and the space. They want to renovate the kitchen and floors. The assessment is high but we explained the details of everything the building is doing. Per their request, we sent the HOA documents for their review and pending more detailed feedback.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Aug 10 - Aug 16, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;First Showing -The buyers felt the unit&#x27;s interior was generally in good condition. They would like to replace the flooring and requested a floor plan to review with their contractor. They loved the view and the spacious primary bedroom. However, the wife was disappointed that she could not view the gym and pool amenities.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Aug 3 - Aug 9, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;The buyers were not concerned about the building renovations; however, they felt the unit itself would require significant updating. They also wanted confirmation that the hallways are included in the building’s renovation plans. Property presentation note: The unit felt warm because the air conditioning was off, and there was a noticeable food odor, which made the initial impression less welcoming.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Jul 27 - Aug 2, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;The buyers are a family of four searching for a vacation home in Miami. They recognize the unit&#x27;s long-term potential and believe its value will increase significantly once the building improvements are completed. However, the wife felt the unit still needs updating and was less enthusiastic overall.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Jul 20 - Jul 26, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;No feedback received this week.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Jul 13 - Jul 19, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;Client says it’s not a fit for him because he considers that the building needs at least 2 years to finish. He says he works in the industry and he doesn’t believe it will be done by next summer.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Jul 6 - Jul 12, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;The buyer felt the unit does not function as a true two-bedroom but believes it has strong renovation potential. They have requested the official renovation renderings from the engineer, specifically for the lobby and hallways, to better understand the building&#x27;s planned improvements upon completion. Management sent them to us this morning so we will forward to them for their review.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Jun 29 - Jul 5, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;1 Private showing last week. The decided against the unit because the family really needs a proper 3rd bedroom.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Jun 22 - Jun 28, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;No Showings last week&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Jun 1 - Jun 7, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;No Showings last week.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">May 25 - May 31, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;1) Wednesday AM - saw 16 condos all oceanfront with several under construction and picked two others at better prices and conditions Wed PM- My clients decided it&#x27;s not a good fit as the property needs some updates and on top of that taking over an assessment is not something they are willing to do at that sales price. Best of luck and thank you!&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">May 18 - May 24, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;No showings this week.&quot;</p>
+                </div>
+                <div style="">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Apr 27 - May 3, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;• One prospect (single buyer) responded very positively—she loved the three balconies, the mirrored finishes reflecting the views, and the overall spaciousness of the unit. She also fully understood the assessment and timeline, as she is comparing similar units with comparable conditions. • The second showing was a couple without representation. They were drawn to the direct oceanfront balconies and even commented that the photos looked enhanced because of how attractive the palm views were. They estimate approximately $150K in renovations would be needed.&quot;</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04: Market Intelligence & Direct Competition -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                04 &mdash; Market Intelligence &amp; Direct Competition
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Mid-Beach 0.5-Mile Oceanfront 2BD Condo MLS Analysis (1965 &ndash; 1998, 1,200 &ndash; 1,950 SqFt)</span>
+            </h2>
+
+            <div class="stats-grid">
+                <div class="stat-card danger">
+                    <div class="stat-label">Subject Condo (Asking)</div>
+                    <div class="stat-value">$1,200,000</div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;"><strong>$787 / SqFt</strong> &bull; 2 Bed / 2 Bath &bull; 1,524 SF &bull; HOA $1,782/mo &bull; Built 1982</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Active In-Building Le Trianon (3)</div>
+                    <div class="stat-value">$803,333</div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;"><strong>$570 / SqFt</strong> In-Building Avg &bull; 37 Nearby Active Oceanfront 2BD: <strong>$821,727 ($560/SF)</strong></p>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-label">Closed Same-Era Oceanfront 2BD (25)</div>
+                    <div class="stat-value">$643,960</div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;"><strong>$423 / SqFt</strong> (1965&ndash;1988) &bull; All 44 Closed (1965&ndash;1998): <strong>$766,386 ($539/SF)</strong> &bull; 0 Sales in Bldg</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; margin-bottom: 3.5rem; padding: 1rem;">
+                <p style="font-weight: 600; margin-bottom: 4.5rem;">Price/SqFt Market Position Visualizer (Mid-Beach Oceanfront 2BD Range: $350 &ndash; $930/SqFt)</p>
+                <div style="position: relative; width: 100%; height: 24px; background: linear-gradient(to right, #4caf50, #ffeb3b, #f44336); border-radius: 12px;">
+                    <div style="position: absolute; left: 13%; top: -55px; font-weight: bold; font-size: 0.85rem; color: #000; transform: translateX(-50%); white-space: nowrap; text-align: center;">Closed Same-Era 1965&ndash;88 (25)<br>$423/SF</div>
+                    <div style="position: absolute; left: 13%; top: -20px; height: calc(100% + 20px); width: 2px; background: #000;"></div>
+                    <div style="position: absolute; left: 34%; top: 32px; font-weight: bold; font-size: 0.85rem; color: #2A9D8F; transform: translateX(-50%); white-space: nowrap; text-align: center;">Closed All Oceanfront 2BD (44)<br>$539/SF</div>
+                    <div style="position: absolute; left: 34%; top: 0px; height: calc(100% + 25px); width: 2px; background: #2A9D8F;"></div>
+                    <div style="position: absolute; left: 41%; top: -55px; font-weight: bold; font-size: 0.85rem; color: #000; transform: translateX(-50%); white-space: nowrap; text-align: center;">Active Le Trianon Avg (3)<br>$570/SF</div>
+                    <div style="position: absolute; left: 41%; top: -20px; height: calc(100% + 20px); width: 2px; background: #000;"></div>
+                    <div style="position: absolute; left: 75%; top: 32px; font-weight: bold; font-size: 0.9rem; color: #c62828; transform: translateX(-50%); white-space: nowrap; text-align: center;">6061 Collins #5F (Subject)<br>$787/SF</div>
+                    <div style="position: absolute; left: 75%; top: 0px; height: calc(100% + 25px); width: 3px; background: #c62828;"></div>
+                    <div style="position: absolute; left: 86%; top: -55px; font-weight: bold; font-size: 0.85rem; color: #000; transform: translateX(-50%); white-space: nowrap; text-align: center;">La Gorce (1995) Closed<br>$855/SF</div>
+                    <div style="position: absolute; left: 86%; top: -20px; height: calc(100% + 20px); width: 2px; background: #000;"></div>
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem;">
+                <h3 style="font-family: 'Georgia', serif; font-size: 1.4rem; margin-bottom: 1rem; color: #012143; text-transform: uppercase; font-weight: 600; letter-spacing: 1px;">In-Building Le Trianon &amp; Mid-Beach Oceanfront 2BD Comps</h3>
+                <div style="width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 1rem;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.93rem; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-radius: 8px; overflow: hidden;">
+                        <thead>
+                            <tr style="background: #012143; color: #ffffff;">
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Building / Unit</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Price</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">$/SqFt</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Beds/Baths</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Living SF</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">HOA / Year Built</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: #fdfaf0; border-bottom: 2px solid #e0d5b5;">
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 700; color: #b78a30;">6061 Collins Ave #5F (Le Trianon &mdash; Subject)</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 700; color: #000;">$1,200,000</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 700; color: #c62828;">$787/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,524</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,782 / 1982</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 700; color: #b78a30;">Active (74 DOM)</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">6061 Collins Ave #7D (Le Trianon &bull; In-Bldg)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,000,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$707/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,415</td>
+                                <td style="padding: 0.95rem 1.1rem;">$855 / 1982</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active (In-Bldg)</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">6061 Collins Ave #12D (Le Trianon &bull; In-Bldg)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$830,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$587/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,415</td>
+                                <td style="padding: 0.95rem 1.1rem;">$3,300 / 1982</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active (In-Bldg)</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">6061 Collins Ave #23A (Le Trianon &bull; In-Bldg)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$580,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$416/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,393</td>
+                                <td style="padding: 0.95rem 1.1rem;">$4,936 / 1982</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active (In-Bldg)</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">6301 Collins Ave #1105 (La Gorce Palace &bull; 0.1 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,295,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$899/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,440</td>
+                                <td style="padding: 0.95rem 1.1rem;">$2,133 / 1995</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">6423 Collins Ave #309 (Mar del Plata &bull; 0.2 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$970,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$537/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,805</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,900 / 1976</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">6423 Collins Ave #203 (Mar del Plata &bull; 0.2 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$899,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$493/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,822</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,800 / 1976</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">5825 Collins Ave #11H (Corinthian &bull; 0.3 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$689,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$425/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,622</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,538 / 1967</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">6301 Collins Ave #1102 (La Gorce Palace &bull; 0.1 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,197,000 <span style='font-size:0.8rem;color:#888;'>(List $1.381M)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$855/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,400</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,470 / 1995</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 12/15/2026</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">6301 Collins Ave #2107 (La Gorce Palace &bull; 0.1 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,025,000 <span style='font-size:0.8rem;color:#888;'>(List $1.12M)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$765/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,340</td>
+                                <td style="padding: 0.95rem 1.1rem;">$2,201 / 1995</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 11/23/2026</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">5825 Collins Ave #14A (Corinthian &bull; 0.3 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$860,000 <span style='font-size:0.8rem;color:#888;'>(List $860K)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$484/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,776</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,617 / 1967</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 06/05/2026</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">5825 Collins Ave #12H (Corinthian &bull; 0.3 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$699,999 <span style='font-size:0.8rem;color:#888;'>(List $700K)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$432/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,622</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,538 / 1967</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 11/17/2026</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">6450 Collins Ave #901 (Ocean Park &bull; 0.3 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$630,000 <span style='font-size:0.8rem;color:#888;'>(List $640K)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$499/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,262</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,520 / 1968</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 04/10/2026</td>
+                            </tr>
+                            <tr style="background: #f9f9f9;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">6423 Collins Ave #409 (Mar del Plata &bull; 0.2 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$530,000 <span style='font-size:0.8rem;color:#888;'>(List $625K)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$294/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">2 / 2</td>
+                                <td style="padding: 0.95rem 1.1rem;">1,805</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,784 / 1976</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 06/05/2026</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.92rem; color: #555;">
+                    <em><strong>Key Market Takeaway:</strong> With <strong>0 closed sales in Le Trianon</strong> in the export, buyers anchor directly against newer 1995 La Gorce Palace next door (where renovated high-floor <strong>#2107</strong> closed Nov 23 at <strong>$1,025,000</strong> and <strong>#1102</strong> closed Dec 15 at <strong>$1,197,000</strong>) and 1967&ndash;1976 oceanfront peers closing at <strong>$423/SqFt</strong>. At $1,200,000 unrenovated + assessment, #5F is absorbing the full brunt of both building construction and renovation discounts.</em>
+                </p>
+            </div>
+        </section>
+
+        <!-- 05: Strategic Roadmap -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                05 &mdash; Strategic Roadmap &amp; Positioning Plan
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Actionable Roadmap to Overcome Construction &amp; Renovation Resistance</span>
+            </h2>
+            <div class="recommendation-box">
+                <h3>Recommended Next Steps for 6061 Collins Ave, Unit 5F</h3>
+                <ul class="recommendation-list">
+                    <li><strong>1. Reposition Below the $1.0M Search Ceiling ($899,000 &ndash; $949,000 | $590 &ndash; $623/SF) &amp; Credit the Assessment:</strong> Dropping under $950,000 (or pairing a sub-$1.0M price with an explicit <strong>Seller-Paid Assessment Credit at Closing</strong>) immediately undercuts #7D ($1.0M), accounts for the buyer&rsquo;s ~$150K remodel budget, and restores competitiveness against 1995 La Gorce Palace.</li>
+                    <li><strong>2. Pre-Qualify Renovations With an Upfront &ldquo;Le Trianon Transformation Packet&rdquo;:</strong> Stop pre-showing cancellations by emailing the engineer&rsquo;s lobby/hallway renderings, exact completion milestones, and assessment payoff sheet to every ShowingTime agent prior to confirmation.</li>
+                    <li><strong>3. Commission 3 Virtual Renovation Renderings + Contractor Bid:</strong> Show buyers the exact post-renovation look (open ocean-facing kitchen, modern wide-plank tile, spa baths) alongside a realistic local GC estimate so uncertainty disappears.</li>
+                    <li><strong>4. Enforce Strict Turnkey Showing Preparation:</strong> Ensure A/C is pre-cooled to 72&deg;F, unit is freshly aired out with zero cooking odors (flagged Aug 3&ndash;9), and all oceanfront balcony blinds are wide open before every tour.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 06: Audience Geography & Source -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                06 &mdash; Audience Geography &amp; Source
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Buyer Origin &amp; Syndication Breakdown (33 Compass Insights PDFs: Apr 20 &ndash; Dec 13, 2026)</span>
+            </h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; margin-bottom: 2rem;">
+                <div>
+                    <h3 style="font-family: 'Georgia', serif; font-size: 1.4rem; margin-bottom: 1rem; color: #012143;">Top Traffic Sources</h3>
+                    <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Zillow</span>
+                            <span style="font-weight: 700; color: #012143;">35.2% (2,172 Views)</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Other Syndication Portals</span>
+                            <span style="font-weight: 700; color: #012143;">29.2% (1,801 Views)</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Realtor.com</span>
+                            <span style="font-weight: 700; color: #012143;">26.1% (1,607 Views)</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Compass.com</span>
+                            <span style="font-weight: 700; color: #012143;">6.3% (391 Views)</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Trulia</span>
+                            <span style="font-weight: 700; color: #012143;">3.1% (194 Views)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 style="font-family: 'Georgia', serif; font-size: 1.4rem; margin-bottom: 1rem; color: #012143;">Top Viewing Cities (Cumulative Weighted Share)</h3>
+                    <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Miami, FL</span>
+                            <span style="font-weight: 700; color: #012143;">31.6%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Miami Beach, FL</span>
+                            <span style="font-weight: 700; color: #012143;">16.3%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">New York, NY</span>
+                            <span style="font-weight: 700; color: #012143;">8.1%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Bradenton, FL</span>
+                            <span style="font-weight: 700; color: #012143;">2.9%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Aventura, FL</span>
+                            <span style="font-weight: 700; color: #012143;">2.5%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Hialeah, FL</span>
+                            <span style="font-weight: 700; color: #012143;">2.2%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Hollywood, FL</span>
+                            <span style="font-weight: 700; color: #012143;">2.1%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Pompano Beach, FL</span>
+                            <span style="font-weight: 700; color: #012143;">2.0%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Homestead, FL</span>
+                            <span style="font-weight: 700; color: #012143;">1.7%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Boynton Beach, FL</span>
+                            <span style="font-weight: 700; color: #012143;">1.6%</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Leaflet Interactive Map -->
+            <h3 style="font-family: 'Georgia', serif; font-size: 1.4rem; margin-bottom: 1rem; color: #012143;">Interactive Viewing Heatmap</h3>
+            <div id="map" style="width: 100%; height: 400px; border-radius: 8px; border: 1px solid #E0E0E0; box-shadow: 0 4px 6px rgba(0,0,0,0.05); z-index: 1;"></div>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    if (!document.getElementById('leaflet-css')) {
+                        var link = document.createElement('link');
+                        link.id = 'leaflet-css';
+                        link.rel = 'stylesheet';
+                        link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+                        document.head.appendChild(link);
+
+                        var script = document.createElement('script');
+                        script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+                        script.onload = initMap;
+                        document.head.appendChild(script);
+                    } else {
+                        initMap();
+                    }
+
+                    function initMap() {
+                        var map = L.map('map').setView([32.0, -78.5], 5);
+
+                        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+                            attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+                            maxZoom: 20
+                        }).addTo(map);
+
+                        var cities = [
+                            { name: "Miami, FL", lat: 25.7617, lon: -80.1918, views: "31.6%", radius: 14 },
+                            { name: "Miami Beach, FL", lat: 25.7907, lon: -80.13, views: "16.3%", radius: 14 },
+                            { name: "New York, NY", lat: 40.7128, lon: -74.006, views: "8.1%", radius: 10 },
+                            { name: "Bradenton, FL", lat: 27.4989, lon: -82.5748, views: "2.9%", radius: 6 },
+                            { name: "Aventura, FL", lat: 25.9565, lon: -80.1392, views: "2.5%", radius: 6 },
+                            { name: "Hialeah, FL", lat: 25.8576, lon: -80.2781, views: "2.2%", radius: 6 },
+                            { name: "Hollywood, FL", lat: 26.0112, lon: -80.1495, views: "2.1%", radius: 6 },
+                            { name: "Pompano Beach, FL", lat: 26.2379, lon: -80.1248, views: "2.0%", radius: 6 },
+                            { name: "Homestead, FL", lat: 25.4687, lon: -80.4776, views: "1.7%", radius: 6 },
+                            { name: "Boynton Beach, FL", lat: 26.5318, lon: -80.0905, views: "1.6%", radius: 6 }
+                        ];
+
+                        cities.forEach(function(city) {
+                            L.circleMarker([city.lat, city.lon], {
+                                radius: city.radius,
+                                fillColor: "#012143",
+                                color: "#012143",
+                                weight: 1,
+                                opacity: 1,
+                                fillOpacity: 0.65
+                            })
+                            .bindPopup('<b>' + city.name + '</b><br>Share of Views: ' + city.views)
+                            .addTo(map);
+                        });
+                    }
+                });
+            </script>
+        </section>
+    </main>
+
+    <footer>
+        <div class="agent-contact">
+            <p><strong>Joanna Jimenez</strong> | Licensed Real Estate Agent</p>
+            <p>Compass One | (305) 302-6384 | joanna.jimenez@compass.com</p>
+        </div>
+        <div class="footer-note">
+            Generated on December 16, 2026. Internal Market &amp; Comp Analysis Report (Not Linked on Public Owner Portal).
+        </div>
+    </footer>
+</body>
+</html>

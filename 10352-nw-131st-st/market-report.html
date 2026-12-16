@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Analysis | 10352 NW 131st St</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #002244;
+            --accent: #2A9D8F;
+            --bg-light: #FFFFFF;
+            --card-bg: #FFFFFF;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border: #E0E0E0;
+            --gradient: linear-gradient(135deg, #002244 0%, #004488 100%);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --danger: #E76F51;
+            --warning: #F4A261;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--card-bg);
+            padding: 2rem 5%;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .property-title h1 {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .property-title h2 {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .property-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--accent);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        main {
+            padding: 3rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .report-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .report-section h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #F8F9FA;
+            border: 1px solid #E0E0E0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .stat-card.danger {
+            border-left-color: var(--danger);
+        }
+
+        .stat-card.warning {
+            border-left-color: var(--warning);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .feedback-list {
+            list-style: none;
+        }
+
+        .feedback-item {
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .feedback-item:last-child {
+            border-bottom: none;
+        }
+
+        .feedback-category {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.45rem;
+            display: inline-block;
+            background: rgba(42, 157, 143, 0.1);
+            color: var(--accent);
+            padding: 0.2rem 0.8rem;
+            border-radius: 99px;
+            font-size: 0.85rem;
+        }
+
+        .feedback-category.alert {
+            background: rgba(231, 111, 81, 0.12);
+            color: #c62828;
+        }
+
+        .recommendation-box {
+            background: linear-gradient(135deg, rgba(0, 34, 68, 0.05) 0%, rgba(42, 157, 143, 0.05) 100%);
+            border: 1px solid rgba(42, 157, 143, 0.25);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .recommendation-box h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .recommendation-list {
+            padding-left: 1.5rem;
+        }
+
+        .recommendation-list li {
+            margin-bottom: 1rem;
+        }
+
+        .recommendation-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .cycle-comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .cycle-card {
+            background: #F8F9FA;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .cycle-card h4 {
+            color: var(--primary);
+            font-size: 1.05rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .cycle-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.4rem 0;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed rgba(0,0,0,0.06);
+        }
+
+        .cycle-row:last-child {
+            border-bottom: none;
+        }
+
+        footer {
+            margin-top: 5rem;
+            padding: 3rem 5%;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .agent-contact {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-note {
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; text-align: center; gap: 1rem; }
+            .property-meta { justify-content: center; flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <div class="property-title">
+                <h1>Market &amp; Comp Analysis</h1>
+                <h2>10352 NW 131st St &mdash; Los Jardines Estates (1-Acre Custom Estate)</h2>
+            </div>
+            <div class="property-meta">
+                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Los Jardines Estates &bull; Hialeah Gardens, FL 33018</span>
+                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> 116 Days on Market (Live Since Aug 21, 2026 &bull; Updated Dec 14, 2026)</span>
+                <span><strong>MLS #A12074855</strong> | 6 Beds / 6 Baths | 4,561 SqFt LA | 43,681 SqFt (1.00 Acre) Lot | 4-Car Garage + Pool | Built 2019 | No HOA | Asking: <strong>$3,600,000 ($789/SqFt)</strong></span>
+            </div>
+            <a href="index.html" class="back-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Back to Progress Report
+            </a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 01: Showing & Pipeline Activity -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                01 &mdash; Showing &amp; Pipeline Activity
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Buyer Tour Engagement &amp; Showing Trajectory (Weeks 1 &ndash; 17 | 116-Day Review)</span>
+            </h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; text-align: center; margin-bottom: 2.5rem;">
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">7</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Total Physical Showings</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">116</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Days on Market (Active)</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">5,366</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Cumulative Online Views</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">0</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Offers Received</div>
+                </div>
+            </div>
+
+            <div class="cycle-comparison-grid">
+                <div class="cycle-card">
+                    <h4>High-Velocity Launch (Aug 17 &ndash; Sep 27, 2026)</h4>
+                    <div class="cycle-row"><span>Days Elapsed:</span><strong>42 Days</strong></div>
+                    <div class="cycle-row"><span>Compass PDF Views:</span><strong>1,653 Views (899 launch week)</strong></div>
+                    <div class="cycle-row"><span>Open House / Tours:</span><strong>6 Parties (4 Aug OH + 2 Sep OH)</strong></div>
+                    <div class="cycle-row"><span>Early Feedback:</span><strong>Loved 4-car garage; flagged budget ceiling</strong></div>
+                </div>
+                <div class="cycle-card">
+                    <h4>Media Blitz &amp; Brokers Open (Sep 28 &ndash; Nov 8, 2026)</h4>
+                    <div class="cycle-row"><span>Days Elapsed:</span><strong>42 Days</strong></div>
+                    <div class="cycle-row"><span>Compass PDF Views:</span><strong>1,729 Views (+6,312 social ad views)</strong></div>
+                    <div class="cycle-row"><span>Campaign Events:</span><strong>Influencer Shoot + Nov 4 Brokers Open</strong></div>
+                    <div class="cycle-row"><span>Broker Consensus:</span><strong>Price is the #1 obstacle; location resistance</strong></div>
+                </div>
+                <div class="cycle-card" style="border-left: 4px solid #c62828; background: #fff8f6;">
+                    <h4>Winter Showing Freeze (Nov 9 &ndash; Dec 13, 2026)</h4>
+                    <div class="cycle-row"><span>Days Elapsed:</span><strong>35 Days (116 Total DOM)</strong></div>
+                    <div class="cycle-row"><span>Compass PDF Views:</span><strong>922 Views (down to 160/wk)</strong></div>
+                    <div class="cycle-row"><span>Recent Showings:</span><strong>1 Completed + 1 Cancel (0 in Dec)</strong></div>
+                    <div class="cycle-row"><span>Critical Signal:</span><strong>$3.6M buyer pivoted toward Pinecrest</strong></div>
+                </div>
+            </div>
+
+            <p style="font-size: 1.05rem; color: #333; margin-top: 1.5rem; margin-bottom: 1rem;">
+                <strong>Executive Summary:</strong> Through 116 Days on Market at <strong>$3,600,000 ($789/SqFt)</strong>, <strong>10352 NW 131st St</strong> has achieved massive top-of-funnel reach: <strong>5,366 online listing views</strong>, <strong>120,051 opened marketing emails</strong>, <strong>31,021 social media views</strong> (plus influencer content and a Progressive Brokers Open), yet only <strong>7 physical showings</strong> and <strong>0 offers</strong>. Every single feedback channel points to the exact same constraint: <strong>price relative to the Hialeah Gardens submarket</strong>. At <strong>$789/SqFt</strong>, the home sits <strong>+45% ($245/SqFt) above</strong> the highest closed price per square foot in the entire 118-comp area export (<strong>$544/SqFt</strong> for a 7,164 SqFt 2024 build at $3.90M), while 2026 closed 1-acre estates traded between <strong>$2,025,000 and $2,100,000 ($534&ndash;$537/SqFt)</strong>.
+            </p>
+        </section>
+
+        <!-- 02: Digital Performance -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                02 &mdash; Digital Performance &amp; Marketing Reach
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Aggregated Multi-Channel Campaign Metrics (Aug 21 &ndash; Dec 13, 2026)</span>
+            </h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; text-align: center; margin-bottom: 2rem;">
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">5,366</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Cumulative Listing Views</div>
+                    <div style="font-size: 0.8rem; color: #666; margin-top: 0.25rem;">Zillow, Realtor.com, Compass, Trulia (15 PDFs: 4,304)</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">120,051</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Cumulative Emails Sent (Opened)</div>
+                    <div style="font-size: 0.8rem; color: #666; margin-top: 0.25rem;">17 Weeks of Broker &amp; Luxury Buyer Blasts</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #012143;">31,021</div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Cumulative Social Media Views</div>
+                    <div style="font-size: 0.8rem; color: #666; margin-top: 0.25rem;">Paid Ad Campaigns (13 Leads) + Influencer Reels</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03: Buyer Sentiment & Feedback -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                03 &mdash; Buyer Sentiment &amp; Feedback Analysis
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Prospect Objections &amp; Complete 17-Week Chronological Showing Log</span>
+            </h2>
+
+            <ul class="feedback-list" style="margin-bottom: 2.5rem;">
+                <li class="feedback-item">
+                    <div class="feedback-category alert">1. Severe Price-to-Location Resistance ($3.6M / $789/SF in Hialeah Gardens)</div>
+                    <p>Across paid ad leads (13 inquiries), the Nov 4 Progressive Brokers Open, and the Nov 23&ndash;29 private tour, brokers and qualified $3.5M+ buyers consistently stated that price exceeds local demand&mdash;with luxury buyers at that budget pivoting to <strong>Pinecrest</strong>.</p>
+                </li>
+                <li class="feedback-item">
+                    <div class="feedback-category alert">2. Saturated Unsold $3.0M+ Active Cluster</div>
+                    <p>Four competing 1-acre active listings in Hialeah Gardens are simultaneously sitting unsold between <strong>$3,000,000 and $3,949,999</strong> (averaging $787/SqFt), whereas every 2026 estate closing cleared under $2.11M ($434&ndash;$537/SqFt).</p>
+                </li>
+                <li class="feedback-item">
+                    <div class="feedback-category">3. Standout 2019 Architecture, 4-Car Garage &amp; Full Acre Freedom</div>
+                    <p>Visitors who tour praise the 2019 construction, split 6BD/6BA layout (4 ensuite bedrooms + 2/2 wing), floor-to-ceiling impact glass, wine cooler, zero HOA restrictions, and oversized 4-car garage.</p>
+                </li>
+                <li class="feedback-item">
+                    <div class="feedback-category alert">4. Marketing Reach Is Proven &mdash; Price Is the Sole Filter</div>
+                    <p>With 31,021 social views and 5,366 portal views generating zero December tours, additional advertising alone will not overcome the $789/SqFt pricing gap without a decisive price repositioning.</p>
+                </li>
+            </ul>
+
+            <h3 style="font-family: 'Georgia', serif; font-size: 1.35rem; margin-bottom: 1rem; color: #012143;">Chronological Verbatim Feedback Log (13 Entries)</h3>
+            <div style="background: #F8F9FA; border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; max-height: 520px; overflow-y: auto;">
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Dec 7 - Dec 13, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;No showings took place last week.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Nov 30 - Dec 6, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;No showings took place last week.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Nov 23 - Nov 29, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;One private showing last week. Really loved the garage. The location is the concern, so he is leaning towards Pinecrest.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Nov 16 - Nov 22, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;One showing was scheduled but canceled at the last minute.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Nov 9 - Nov 15, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;No showings took place last week.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Nov 2 - Nov 8, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;Two brokers attended last week’s Progressive Brokers Open. Both felt that price remains the main obstacle to attracting a buyer.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Oct 26 - Nov 1, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;Progressive brokers open and another sales meeting this week.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Oct 19 - Oct 25, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;While there were no private showings last week, we hosted the content creation session with influencers to generate additional exposure for the property. We also have a sales meeting scheduled for tomorrow 10/27 at 10:00 AM at the property.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Oct 12 - Oct 18, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;Preparing for the Progressive Brokers Open scheduled for 11/4. One showing is planned for Wednesday this week to capture videos of the property.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Sept 28 - Oct 4, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;A new advertising campaign generated 6,312 views and 13 inquiries. The price exceeded most prospects&#x27; budgets. Three prospects were comfortable with the price but indicated the location was not a fit.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Sept 21 - Sept 27, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;We ran a social media advertising campaign that generated 795 views. We also hosted an open house with two visitors. Both parties liked the home but indicated that it was outside their budget.&quot;</p>
+                </div>
+                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Aug 24 - Aug 30, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;No private showings last week. We&#x27;re preparing for the Brokers Open this Wednesday.&quot;</p>
+                </div>
+                <div style="">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Aug 17 - Aug 23, 2026</span>
+                    <p style="font-style: italic; margin-top: 0.25rem;">&quot;Open House Sunday - 4 parties total. Two attendees currently live in the neighborhood. One was a Realtor who took a video to send to his client in California. Another was an end user who liked the property and is considering converting the garage into additional living space. She plans to speak with her GC and do some due diligence to determine whether the numbers make sense.&quot;</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04: Market Intelligence & Direct Competition -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                04 &mdash; Market Intelligence &amp; Direct Competition
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Hialeah Gardens / Los Jardines Estates Large-Lot &amp; Estate MLS Comparative Analysis</span>
+            </h2>
+
+            <div class="stats-grid">
+                <div class="stat-card danger">
+                    <div class="stat-label">Subject Estate (Asking)</div>
+                    <div class="stat-value">$3,600,000</div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;"><strong>$789 / SqFt</strong> &bull; 6 Bed / 6 Bath &bull; 4,561 SF &bull; 1.00 Acre (43,681 SF) &bull; Built 2019</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Active Estate Comps (7)</div>
+                    <div class="stat-value">$2,671,143</div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;"><strong>$701 / SqFt</strong> Avg &bull; 5 Active 1-Acre Estates: <strong>$3,159,800 ($787/SF)</strong> (Unsold)</p>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-label">Closed Estate Comps (8)</div>
+                    <div class="stat-value">$1,978,562</div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;"><strong>$425 / SqFt</strong> Avg &bull; 4 Closed 1-Acre Estates: <strong>$2,550,000 ($514/SF)</strong> &bull; Peak: <strong>$544/SF</strong></p>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; margin-bottom: 3.5rem; padding: 1rem;">
+                <p style="font-weight: 600; margin-bottom: 4.5rem;">Price/SqFt Market Position Visualizer (Hialeah Gardens Estate Range: $350 &ndash; $950/SqFt)</p>
+                <div style="position: relative; width: 100%; height: 24px; background: linear-gradient(to right, #4caf50, #ffeb3b, #f44336); border-radius: 12px;">
+                    <div style="position: absolute; left: 13%; top: -55px; font-weight: bold; font-size: 0.85rem; color: #000; transform: translateX(-50%); white-space: nowrap; text-align: center;">Closed Estates Avg (8)<br>$425/SF</div>
+                    <div style="position: absolute; left: 13%; top: -20px; height: calc(100% + 20px); width: 2px; background: #000;"></div>
+                    <div style="position: absolute; left: 27%; top: 32px; font-weight: bold; font-size: 0.85rem; color: #2A9D8F; transform: translateX(-50%); white-space: nowrap; text-align: center;">Closed 1-Acre Avg (4)<br>$514/SF</div>
+                    <div style="position: absolute; left: 27%; top: 0px; height: calc(100% + 25px); width: 2px; background: #2A9D8F;"></div>
+                    <div style="position: absolute; left: 35%; top: -55px; font-weight: bold; font-size: 0.85rem; color: #000; transform: translateX(-50%); white-space: nowrap; text-align: center;">Submarket Closed Peak<br>$544/SF</div>
+                    <div style="position: absolute; left: 35%; top: -20px; height: calc(100% + 20px); width: 2px; background: #000;"></div>
+                    <div style="position: absolute; left: 59%; top: 32px; font-weight: bold; font-size: 0.85rem; color: #000; transform: translateX(-50%); white-space: nowrap; text-align: center;">Active Estates Avg (7)<br>$701/SF</div>
+                    <div style="position: absolute; left: 59%; top: 0px; height: calc(100% + 25px); width: 2px; background: #000;"></div>
+                    <div style="position: absolute; left: 73%; top: -55px; font-weight: bold; font-size: 0.9rem; color: #c62828; transform: translateX(-50%); white-space: nowrap; text-align: center;">10352 NW 131st St (Subject)<br>$789/SF</div>
+                    <div style="position: absolute; left: 73%; top: -20px; height: calc(100% + 20px); width: 3px; background: #c62828;"></div>
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem;">
+                <h3 style="font-family: 'Georgia', serif; font-size: 1.4rem; margin-bottom: 1rem; color: #012143; text-transform: uppercase; font-weight: 600; letter-spacing: 1px;">Direct Hialeah Gardens Estate Competition &amp; Closed Sales</h3>
+                <div style="width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 1rem;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.93rem; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-radius: 8px; overflow: hidden;">
+                        <thead>
+                            <tr style="background: #012143; color: #ffffff;">
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Address / Subdivision</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Price</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">$/SqFt</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Beds/Baths</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Living SF</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Lot / Year Built</th>
+                                <th style="padding: 1rem 1.1rem; font-weight: 600;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: #fdfaf0; border-bottom: 2px solid #e0d5b5;">
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 700; color: #b78a30;">10352 NW 131st St (Los Jardines &mdash; Subject)</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 700; color: #000;">$3,600,000</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 700; color: #c62828;">$789/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">6 / 6</td>
+                                <td style="padding: 0.95rem 1.1rem;">4,561</td>
+                                <td style="padding: 0.95rem 1.1rem;">43,681 SF / 2019</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 700; color: #b78a30;">Active (116 DOM)</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">13052 NW 102nd Ave (Los Jardines &bull; 0.2 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$3,949,999</td>
+                                <td style="padding: 0.95rem 1.1rem;">$929/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">6 / 6</td>
+                                <td style="padding: 0.95rem 1.1rem;">4,250</td>
+                                <td style="padding: 0.95rem 1.1rem;">39,657 SF / 2020</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">9995 NW 131st St (Florida Fruit Land &bull; 0.3 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$3,350,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,005/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">4 / 4</td>
+                                <td style="padding: 0.95rem 1.1rem;">3,332</td>
+                                <td style="padding: 0.95rem 1.1rem;">47,045 SF / 1985</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">9861 NW 135th St (Florida Fruit Land &bull; 0.6 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$3,299,999</td>
+                                <td style="padding: 0.95rem 1.1rem;">$739/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">5 / 4</td>
+                                <td style="padding: 0.95rem 1.1rem;">4,463</td>
+                                <td style="padding: 0.95rem 1.1rem;">49,658 SF / 2009</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">10181 NW 131st St (Florida Fruit Land &bull; 0.3 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$3,000,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$684/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">5 / 4.5</td>
+                                <td style="padding: 0.95rem 1.1rem;">4,389</td>
+                                <td style="padding: 0.95rem 1.1rem;">49,266 SF / 2008</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">10010 NW 135th St (Florida Fruit Land &bull; 0.4 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$2,199,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$577/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">4 / 4</td>
+                                <td style="padding: 0.95rem 1.1rem;">3,808</td>
+                                <td style="padding: 0.95rem 1.1rem;">49,658 SF / 1980</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #ffffff; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">10485 NW 132nd St (De-Lin Estates &bull; 0.2 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,499,000</td>
+                                <td style="padding: 0.95rem 1.1rem;">$419/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">4 / 3</td>
+                                <td style="padding: 0.95rem 1.1rem;">3,578</td>
+                                <td style="padding: 0.95rem 1.1rem;">13,042 SF / 1993</td>
+                                <td style="padding: 0.95rem 1.1rem; color: #666;">Active</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">9781 NW 131st St (0.6 mi &mdash; Peak $/SF)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$3,900,000 <span style='font-size:0.8rem;color:#888;'>(List $3.995M)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$544/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">6 / 6</td>
+                                <td style="padding: 0.95rem 1.1rem;">7,164</td>
+                                <td style="padding: 0.95rem 1.1rem;">49,484 SF / 2024</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 09/05/2025</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">10355 NW 133rd St (0.2 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$2,175,000 <span style='font-size:0.8rem;color:#888;'>(List $2.68M)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$442/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">5 / 3</td>
+                                <td style="padding: 0.95rem 1.1rem;">4,922</td>
+                                <td style="padding: 0.95rem 1.1rem;">49,658 SF / 1981</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 03/20/2025</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">9901 NW 130th St (Split Rail &bull; 0.4 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$2,108,500 <span style='font-size:0.8rem;color:#888;'>(List $2.25M)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$434/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">5 / 4.5</td>
+                                <td style="padding: 0.95rem 1.1rem;">4,858</td>
+                                <td style="padding: 0.95rem 1.1rem;">16,302 SF / 1989</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 03/10/2026</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">9898 NW 133rd St (0.5 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$2,100,000 <span style='font-size:0.8rem;color:#888;'>(List $2.225M)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$537/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">5 / 4.5</td>
+                                <td style="padding: 0.95rem 1.1rem;">3,914</td>
+                                <td style="padding: 0.95rem 1.1rem;">40,467 SF / 2003</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 07/10/2026</td>
+                            </tr>
+                            <tr style="background: #f9f9f9; border-bottom: 1px solid #eee;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">9810 NW 137th St (0.7 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$2,025,000 <span style='font-size:0.8rem;color:#888;'>(List $2.20M)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$534/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">5 / 4.5</td>
+                                <td style="padding: 0.95rem 1.1rem;">3,791</td>
+                                <td style="padding: 0.95rem 1.1rem;">39,640 SF / 2007</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 08/24/2026</td>
+                            </tr>
+                            <tr style="background: #f9f9f9;">
+                                <td style="padding: 0.95rem 1.1rem; color: #012143; font-weight: 600;">10440 NW 133rd St (0.2 mi)</td>
+                                <td style="padding: 0.95rem 1.1rem;">$1,250,000 <span style='font-size:0.8rem;color:#888;'>(List $1.35M)</span></td>
+                                <td style="padding: 0.95rem 1.1rem;">$428/SF</td>
+                                <td style="padding: 0.95rem 1.1rem;">3 / 2.5</td>
+                                <td style="padding: 0.95rem 1.1rem;">2,919</td>
+                                <td style="padding: 0.95rem 1.1rem;">16,988 SF / 1986</td>
+                                <td style="padding: 0.95rem 1.1rem; font-weight: 600; color: #555;">Sold 04/23/2025</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.92rem; color: #555;">
+                    <em><strong>Key Market Takeaway:</strong> The data reveals a stark gap between aspirational active pricing ($701&ndash;$787/SqFt) and actual clearing values ($425&ndash;$544/SqFt). The sole $3.90M closed sale (<strong>9781 NW 131st St</strong>, 2024 build) delivered <strong>7,164 SqFt</strong>&mdash;57% more living space than our subject&mdash;at <strong>$544/SqFt</strong>, while 2026 1-acre closings (9898 NW 133rd &amp; 9810 NW 137th) cleared at <strong>$534&ndash;$537/SqFt</strong>.</em>
+                </p>
+            </div>
+        </section>
+
+        <!-- 05: Strategic Roadmap -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                05 &mdash; Strategic Roadmap &amp; Positioning Plan
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Actionable Roadmap to Capture Qualified Estate Buyers</span>
+            </h2>
+            <div class="recommendation-box">
+                <h3>Recommended Next Steps for 10352 NW 131st St</h3>
+                <ul class="recommendation-list">
+                    <li><strong>1. Decisive Repositioning Under the $3.0M Search Barrier ($2,750,000 &ndash; $2,950,000 | $603 &ndash; $647/SF):</strong> Breaking below $3,000,000 immediately undercuts all four unsold $3.0M&ndash;$3.95M competing 1-acre estates, triggers Zillow/MLS price-drop alerts to 5,366+ viewers, and honors a healthy 2019-build + 4-car garage premium over the $544/SF closed peak.</li>
+                    <li><strong>2. Target Niche Buyer Profiles (Car Collectors, Doral / West Miami Executives &amp; Multi-Gen Families):</strong> Pivot messaging away from buyers cross-shopping Pinecrest toward buyers specifically seeking a <strong>4-car garage, full acre, No HOA, and 6/6 split wing</strong> within 15 minutes of Doral/Miami Lakes.</li>
+                    <li><strong>3. Build an Appraisal-Defense &amp; Replacement-Cost Packet:</strong> Because closed comps cap at $534&ndash;$544/SF, equip buyer agents and appraisers with an itemized replacement-cost breakdown (1-acre land basis + 2019 concrete/impact build cost + pool + 4-car garage) to defend valuation above $600/SF.</li>
+                    <li><strong>4. Re-Blast the 13 Paid-Ad Leads &amp; Brokers Open Attendees:</strong> Immediately follow up with every Sept&ndash;Nov lead and broker who liked the home's condition but cited budget, presenting the new sub-$3.0M positioning.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 06: Audience Geography & Source -->
+        <section class="report-section" style="border: none; box-shadow: none; padding: 0; margin-bottom: 4rem; background: transparent;">
+            <h2 style="font-family: 'Georgia', serif; font-size: 2rem; color: #012143; border-bottom: 2px solid #012143; padding-bottom: 0.5rem; margin-bottom: 2rem;">
+                06 &mdash; Audience Geography &amp; Source
+                <span style="display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.5rem; font-weight: 500;">Buyer Origin &amp; Syndication Breakdown (15 Compass Insights PDFs: Aug 24 &ndash; Dec 13, 2026)</span>
+            </h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; margin-bottom: 2rem;">
+                <div>
+                    <h3 style="font-family: 'Georgia', serif; font-size: 1.4rem; margin-bottom: 1rem; color: #012143;">Top Traffic Sources</h3>
+                    <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Zillow</span>
+                            <span style="font-weight: 700; color: #012143;">35.0% (1,508 Views)</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Realtor.com</span>
+                            <span style="font-weight: 700; color: #012143;">25.9% (1,113 Views)</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Other Syndication Portals</span>
+                            <span style="font-weight: 700; color: #012143;">19.5% (838 Views)</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Compass.com</span>
+                            <span style="font-weight: 700; color: #012143;">16.4% (705 Views)</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Trulia</span>
+                            <span style="font-weight: 700; color: #012143;">3.3% (140 Views)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 style="font-family: 'Georgia', serif; font-size: 1.4rem; margin-bottom: 1rem; color: #012143;">Top Viewing Cities (Cumulative Weighted Share)</h3>
+                    <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Miami, FL</span>
+                            <span style="font-weight: 700; color: #012143;">34.3%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Hialeah, FL</span>
+                            <span style="font-weight: 700; color: #012143;">9.9%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Fort Lauderdale, FL</span>
+                            <span style="font-weight: 700; color: #012143;">3.6%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Homestead, FL</span>
+                            <span style="font-weight: 700; color: #012143;">2.6%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Tampa, FL</span>
+                            <span style="font-weight: 700; color: #012143;">2.1%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Orlando, FL</span>
+                            <span style="font-weight: 700; color: #012143;">2.0%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Miramar, FL</span>
+                            <span style="font-weight: 700; color: #012143;">1.9%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Margate, FL</span>
+                            <span style="font-weight: 700; color: #012143;">1.9%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Los Angeles, CA</span>
+                            <span style="font-weight: 700; color: #012143;">1.8%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                            <span style="font-weight: 600; color: #333;">Hollywood, FL</span>
+                            <span style="font-weight: 700; color: #012143;">1.4%</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Leaflet Interactive Map -->
+            <h3 style="font-family: 'Georgia', serif; font-size: 1.4rem; margin-bottom: 1rem; color: #012143;">Interactive Viewing Heatmap</h3>
+            <div id="map" style="width: 100%; height: 400px; border-radius: 8px; border: 1px solid #E0E0E0; box-shadow: 0 4px 6px rgba(0,0,0,0.05); z-index: 1;"></div>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    if (!document.getElementById('leaflet-css')) {
+                        var link = document.createElement('link');
+                        link.id = 'leaflet-css';
+                        link.rel = 'stylesheet';
+                        link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+                        document.head.appendChild(link);
+
+                        var script = document.createElement('script');
+                        script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+                        script.onload = initMap;
+                        document.head.appendChild(script);
+                    } else {
+                        initMap();
+                    }
+
+                    function initMap() {
+                        var map = L.map('map').setView([29.0, -90.0], 4);
+
+                        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+                            attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+                            maxZoom: 20
+                        }).addTo(map);
+
+                        var cities = [
+                            { name: "Miami, FL", lat: 25.7617, lon: -80.1918, views: "34.3%", radius: 14 },
+                            { name: "Hialeah, FL", lat: 25.8576, lon: -80.2781, views: "9.9%", radius: 10 },
+                            { name: "Fort Lauderdale, FL", lat: 26.1224, lon: -80.1373, views: "3.6%", radius: 8 },
+                            { name: "Homestead, FL", lat: 25.4687, lon: -80.4776, views: "2.6%", radius: 6 },
+                            { name: "Tampa, FL", lat: 27.9506, lon: -82.4572, views: "2.1%", radius: 6 },
+                            { name: "Orlando, FL", lat: 28.5383, lon: -81.3792, views: "2.0%", radius: 6 },
+                            { name: "Miramar, FL", lat: 25.9861, lon: -80.3036, views: "1.9%", radius: 6 },
+                            { name: "Margate, FL", lat: 26.2445, lon: -80.2064, views: "1.9%", radius: 6 },
+                            { name: "Los Angeles, CA", lat: 34.0522, lon: -118.2437, views: "1.8%", radius: 6 },
+                            { name: "Hollywood, FL", lat: 26.0112, lon: -80.1495, views: "1.4%", radius: 6 }
+                        ];
+
+                        cities.forEach(function(city) {
+                            L.circleMarker([city.lat, city.lon], {
+                                radius: city.radius,
+                                fillColor: "#012143",
+                                color: "#012143",
+                                weight: 1,
+                                opacity: 1,
+                                fillOpacity: 0.65
+                            })
+                            .bindPopup('<b>' + city.name + '</b><br>Share of Views: ' + city.views)
+                            .addTo(map);
+                        });
+                    }
+                });
+            </script>
+        </section>
+    </main>
+
+    <footer>
+        <div class="agent-contact">
+            <p><strong>Joanna Jimenez</strong> | Licensed Real Estate Agent</p>
+            <p>Compass One | (305) 302-6384 | joanna.jimenez@compass.com</p>
+        </div>
+        <div class="footer-note">
+            Generated on December 16, 2026. Internal Market &amp; Comp Analysis Report (Not Linked on Public Owner Portal).
+        </div>
+    </footer>
+</body>
+</html>

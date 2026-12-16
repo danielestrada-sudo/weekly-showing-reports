@@ -78,6 +78,126 @@
 
         footer { text-align: center; padding: 4rem 5% 2rem; color: var(--text-muted); font-size: 0.85rem; }
         .agent-contact { margin-bottom: 1.5rem; line-height: 1.8; }
+    
+        /* Report History Date-Tab Strip */
+        .history-bar {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 5%;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: var(--transition);
+        }
+
+        .history-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .history-tabs {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            scrollbar-width: thin;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .history-pill {
+            white-space: nowrap;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--bg-light);
+            color: var(--text-main);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .history-pill:hover {
+            border-color: var(--accent);
+        }
+
+        .history-pill.active {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        [data-theme="dark"] .history-pill.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .latest-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #2A9D8F;
+            display: inline-block;
+        }
+
+        .history-pill.active .latest-dot {
+            background: #6EE7B7;
+        }
+
+        .archive-banner {
+            background: #FFFBEB;
+            border-bottom: 1px solid #FDE68A;
+            color: #92400E;
+            padding: 0.65rem 5%;
+            font-size: 0.88rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        [data-theme="dark"] .archive-banner {
+            background: #422006;
+            border-color: #854D0E;
+            color: #FDE68A;
+        }
+
+        .archive-return {
+            text-decoration: none;
+            font-weight: 700;
+            color: var(--primary);
+            background: #FFFFFF;
+            border: 1px solid #FCD34D;
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            transition: var(--transition);
+        }
+
+        .archive-return:hover {
+            border-color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .history-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            .history-tabs {
+                width: 100%;
+            }
+        }
+
     </style>
 </head>
 <body data-theme="light">
@@ -99,6 +219,14 @@
             </svg>
         </div>
     </header>
+    <nav class="history-bar" aria-label="Report History">
+        <span class="history-label">Report History (2 Weeks):</span>
+        <div class="history-tabs">
+            <a class="history-pill active" href="index.html" title="2026-11-25 (34 DOM)"><span class="latest-dot"></span>Nov 18 &ndash; Nov 24 (Latest)</a>
+            <a class="history-pill" href="history/2026-11-02.html" title="2026-11-02 (10 DOM)">Oct 26 &ndash; Nov 1</a>
+        </div>
+    </nav>
+
 
     <div class="tabs">
         <div class="tab active" onclick="showTab('performance')">Overview & Performance</div>
@@ -217,5 +345,15 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     </script>
+
+    <script data-history-scroll="1">
+        document.addEventListener('DOMContentLoaded', function() {
+            var activePill = document.querySelector('.history-pill.active');
+            if (activePill && activePill.scrollIntoView) {
+                activePill.scrollIntoView({ inline: 'center', block: 'nearest' });
+            }
+        });
+    </script>
+
 </body>
 </html>

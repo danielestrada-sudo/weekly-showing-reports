@@ -840,6 +840,126 @@
 
         }
 
+    
+        /* Report History Date-Tab Strip */
+        .history-bar {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 5%;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: var(--transition);
+        }
+
+        .history-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .history-tabs {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            scrollbar-width: thin;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .history-pill {
+            white-space: nowrap;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--bg-light);
+            color: var(--text-main);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .history-pill:hover {
+            border-color: var(--accent);
+        }
+
+        .history-pill.active {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        [data-theme="dark"] .history-pill.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .latest-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #2A9D8F;
+            display: inline-block;
+        }
+
+        .history-pill.active .latest-dot {
+            background: #6EE7B7;
+        }
+
+        .archive-banner {
+            background: #FFFBEB;
+            border-bottom: 1px solid #FDE68A;
+            color: #92400E;
+            padding: 0.65rem 5%;
+            font-size: 0.88rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        [data-theme="dark"] .archive-banner {
+            background: #422006;
+            border-color: #854D0E;
+            color: #FDE68A;
+        }
+
+        .archive-return {
+            text-decoration: none;
+            font-weight: 700;
+            color: var(--primary);
+            background: #FFFFFF;
+            border: 1px solid #FCD34D;
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            transition: var(--transition);
+        }
+
+        .archive-return:hover {
+            border-color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .history-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            .history-tabs {
+                width: 100%;
+            }
+        }
+
     </style>
 </head>
 <body data-theme="light">
@@ -861,6 +981,39 @@
 </svg>
 </div>
 </header>
+    <nav class="history-bar" aria-label="Report History">
+        <span class="history-label">Report History (27 Weeks):</span>
+        <div class="history-tabs">
+            <a class="history-pill active" href="index.html" title="2026-11-16 (97 DOM)"><span class="latest-dot"></span>Nov 9 &ndash; Nov 15 (Latest)</a>
+            <a class="history-pill" href="history/2026-11-09.html" title="2026-11-09 (90 DOM)">Nov 2 &ndash; Nov 8</a>
+            <a class="history-pill" href="history/2026-11-02.html" title="2026-11-02 (83 DOM)">Oct 26 &ndash; Nov 1</a>
+            <a class="history-pill" href="history/2026-10-26.html" title="2026-10-26 (76 DOM)">Oct 19 &ndash; Oct 25</a>
+            <a class="history-pill" href="history/2026-10-19.html" title="2026-10-19 (69 DOM)">Oct 12 &ndash; Oct 18</a>
+            <a class="history-pill" href="history/2026-10-05.html" title="2026-10-05 (55 DOM)">Sep 21 &ndash; Sep 27</a>
+            <a class="history-pill" href="history/2026-09-28.html" title="2026-09-28 (48 DOM)">Sep 14 &ndash; Sep 20</a>
+            <a class="history-pill" href="history/2026-09-21.html" title="2026-09-21 (42 DOM)">Sep 7 &ndash; Sep 13</a>
+            <a class="history-pill" href="history/2026-09-14.html" title="2026-09-14 (35 DOM)">Aug 31 &ndash; Sep 6</a>
+            <a class="history-pill" href="history/2026-08-31.html" title="2026-08-31 (130 DOM)">Jul 13 &ndash; Jul 19</a>
+            <a class="history-pill" href="history/2026-08-24.html" title="2026-08-24 (123 DOM)">Aug 17 &ndash; Aug 23</a>
+            <a class="history-pill" href="history/2026-08-17.html" title="2026-08-17 (116 DOM)">Aug 10 &ndash; Aug 16</a>
+            <a class="history-pill" href="history/2026-08-10.html" title="2026-08-10 (109 DOM)">Aug 3 &ndash; Aug 9</a>
+            <a class="history-pill" href="history/2026-08-03.html" title="2026-08-03 (102 DOM)">Jul 27 &ndash; Aug 2</a>
+            <a class="history-pill" href="history/2026-07-27.html" title="2026-07-27 (95 DOM)">Jul 20 &ndash; Jul 26</a>
+            <a class="history-pill" href="history/2026-07-20.html" title="2026-07-20 (88 DOM)">Jul 6 &ndash; Jul 12</a>
+            <a class="history-pill" href="history/2026-07-13.html" title="2026-07-13 (81 DOM)">Jun 29 &ndash; Jul 5</a>
+            <a class="history-pill" href="history/2026-07-06.html" title="2026-07-06 (74 DOM)">Jun 22 &ndash; Jun 28</a>
+            <a class="history-pill" href="history/2026-06-22.html" title="2026-06-22 (60 DOM)">Jun 15 &ndash; Jun 21</a>
+            <a class="history-pill" href="history/2026-06-15.html" title="2026-06-15 (47 DOM)">Jun 8 &ndash; Jun 14</a>
+            <a class="history-pill" href="history/2026-06-08.html" title="2026-06-08 (40 DOM)">Jun 1 &ndash; Jun 7</a>
+            <a class="history-pill" href="history/2026-06-01.html" title="2026-06-01 (40 DOM)">May 25 &ndash; May 31</a>
+            <a class="history-pill" href="history/2026-05-26.html" title="2026-05-26 (42 DOM)">May 18 &ndash; May 24</a>
+            <a class="history-pill" href="history/2026-05-18.html" title="2026-05-18 (34 DOM)">May 11 &ndash; May 17</a>
+            <a class="history-pill" href="history/2026-05-11.html" title="2026-05-11 (27 DOM)">May 4 &ndash; May 10</a>
+            <a class="history-pill" href="history/2026-05-04.html" title="2026-05-04 (13 DOM)">Apr 20 &ndash; Apr 26</a>
+            <a class="history-pill" href="history/2026-04-28.html" title="2026-04-28 (6 DOM)">Apr 13 &ndash; Apr 19</a>
+        </div>
+    </nav>
+
 <nav class="tabs">
 <div class="tab active" onclick="showTab('overview')">Overview</div>
 <div class="tab" onclick="showTab('feedback')">Feedback</div>
@@ -1157,5 +1310,15 @@
         }
 
     </script>
+
+    <script data-history-scroll="1">
+        document.addEventListener('DOMContentLoaded', function() {
+            var activePill = document.querySelector('.history-pill.active');
+            if (activePill && activePill.scrollIntoView) {
+                activePill.scrollIntoView({ inline: 'center', block: 'nearest' });
+            }
+        });
+    </script>
+
 </body>
 </html>

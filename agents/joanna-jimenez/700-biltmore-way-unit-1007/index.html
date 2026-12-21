@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Listing Insights | 700 Biltmore Way, Unit 1007</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --primary: #002244; /* Compass Navy */
+            --accent: #2A9D8F; /* Professional Green/Teal */
+            --bg-light: #F8F9FA;
+            --card-bg: #FFFFFF;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border: #E0E0E0;
+            --gradient: linear-gradient(135deg, #002244 0%, #004488 100%);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-light: #0B1120;
+            --card-bg: #1E293B;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --border: #334155;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: var(--transition);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: var(--card-bg);
+            padding: 2rem 5%;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .property-title h1 {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        [data-theme="dark"] .property-title h1 {
+            color: #FFFFFF;
+        }
+
+        .property-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        /* Navigation */
+        .tabs {
+            display: flex;
+            gap: 2rem;
+            padding: 0 5%;
+            margin-top: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--card-bg);
+        }
+
+        .tab {
+            padding: 1rem 0;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-muted);
+            position: relative;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            color: var(--primary);
+        }
+
+        [data-theme="dark"] .tab.active {
+            color: #FFFFFF;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px 3px 0 0;
+        }
+
+        [data-theme="dark"] .tab.active::after {
+            background: #FFFFFF;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 5%;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            opacity: 0.7;
+        }
+
+        .card-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        [data-theme="dark"] .card-value {
+            color: #FFFFFF;
+        }
+
+        .card-change {
+            font-size: 0.9rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 99px;
+            background: rgba(42, 157, 143, 0.1);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Sections */
+        .section-header {
+            margin: 3rem 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        [data-theme="dark"] .section-header h2 {
+            color: #FFFFFF;
+        }
+
+        /* Table Comparison */
+        .comparison-table {
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            padding: 1.25rem 2rem;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+        }
+
+        .table-row:last-child {
+            border-bottom: none;
+        }
+
+        .table-header {
+            background: rgba(0, 0, 0, 0.02);
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        [data-theme="dark"] .table-header {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .metric-name {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .last-7 {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .grand-total {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        [data-theme="dark"] .grand-total {
+            color: #FFFFFF;
+        }
+
+        /* Feedback Styles */
+        .feedback-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .feedback-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .agent-date, .feedback-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .feedback-text {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            background: rgba(0, 0, 0, 0.02);
+            padding: 1.25rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            font-style: italic;
+        }
+
+        [data-theme="dark"] .feedback-text {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Property Video Tab */
+        .video-card:hover {
+            transform: none;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #000000;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .video-description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 620px;
+        }
+
+        .video-description strong {
+            color: var(--primary);
+        }
+
+        [data-theme="dark"] .video-description strong {
+            color: #FFFFFF;
+        }
+
+        .youtube-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--primary);
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 0.75rem 1.4rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 14px rgba(0, 34, 68, 0.22);
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .youtube-btn:hover {
+            background: #FF0000;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 0, 0, 0.28);
+        }
+
+        [data-theme="dark"] .youtube-btn {
+            background: #FFFFFF;
+            color: #002244;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        [data-theme="dark"] .youtube-btn:hover {
+            background: #FF0000;
+            color: #FFFFFF;
+            box-shadow: 0 8px 20px rgba(255, 0, 0, 0.35);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 5rem;
+            padding: 3rem 5%;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .agent-contact {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-note {
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; text-align: center; gap: 1rem; }
+            .property-meta { justify-content: center; flex-wrap: wrap; }
+            .table-row { grid-template-columns: 1fr; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+            .tabs { gap: 1.25rem; overflow-x: auto; }
+            .city-stats-grid { grid-template-columns: 1fr !important; gap: 0.5rem !important; }
+            .video-actions { flex-direction: column; align-items: flex-start; }
+            .youtube-btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+<header>
+<div class="property-title">
+<h1>700 Biltmore Way, Unit 1007</h1>
+<div class="property-meta">
+<div class="meta-item">Coral Gables | 1 Bed | 1 Bath | $420,000 | MLS #A12139754</div>
+<div class="meta-item">
+<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="18" rx="2" width="18" x="3" y="4"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+                    Report Period: 14 December 2026 - 20 December 2026</div>
+</div>
+</div>
+<div class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+<svg fill="none" height="20" id="theme-icon" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20">
+<circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+</svg>
+</div>
+</header>
+<nav class="tabs">
+<div class="tab active" onclick="showTab('overview')">Overview</div>
+<div class="tab" onclick="showTab('feedback')">Feedback</div>
+<div class="tab" onclick="showTab('visitor-locations')">Visitor Locations</div>
+<div class="tab" onclick="showTab('property-video')">Property Video</div>
+</nav>
+<main>
+<!-- OVERVIEW TAB -->
+<div class="tab-content active" id="overview">
+<div class="metrics-grid">
+<div class="card">
+<div class="card-label">Last 7 Days Views</div>
+<div class="card-value">+349<span class="card-change">New</span></div>
+</div>
+<div class="card">
+<div class="card-label">Last 7 Days Showings</div>
+<div class="card-value">+0</div>
+</div>
+<div class="card">
+<div class="card-label">Days on Market</div>
+<div class="card-value">4</div>
+</div>
+</div>
+<div class="section-header">
+<h2>Marketing &amp; Engagement Summary</h2>
+</div>
+<div class="comparison-table">
+<div class="table-row table-header">
+<div>Metric</div>
+<div>Last 7 Days</div>
+<div>Grand Total</div>
+</div>
+<div class="table-row">
+<div class="metric-name">Listing Views (Online)</div>
+<div class="last-7">+349</div>
+<div class="grand-total">349</div>
+</div>
+<div class="table-row">
+<div class="metric-name">Physical Showings</div>
+<div class="last-7">+0</div>
+<div class="grand-total">0</div>
+</div>
+<div class="table-row">
+<div class="metric-name">Emails Sent (Opened)</div>
+<div class="last-7">+6,240</div>
+<div class="grand-total">6,240</div>
+</div>
+<div class="table-row">
+<div class="metric-name">Social Media Views</div>
+<div class="last-7">+1,473</div>
+<div class="grand-total">1,473</div>
+</div>
+</div>
+</div>
+<!-- FEEDBACK TAB -->
+<div class="tab-content" id="feedback">
+<div class="section-header">
+<h2>Client &amp; Agent Feedback</h2>
+</div>
+<div class="card">
+<div class="feedback-item">
+<div class="feedback-text">
+"Listing launched on MLS on December 17, 2026. Initial online marketing and property video tour are live — no showings took place last week."
+<span class="agent-date" style="display: block; margin-top: 0.5rem; font-style: normal;">— Dec 14 - Dec 20, 2026</span>
+</div>
+</div>
+</div>
+</div>
+<!-- VISITOR LOCATIONS TAB -->
+<div class="tab-content" id="visitor-locations">
+<div class="section-header">
+<h2>Where People Are Viewing From</h2>
+</div>
+<div class="card">
+<img alt="Visitor Locations Map" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" src="property_views_map_clean.png?v=20261221_v1" style="width:100%; border-radius: 8px;"/>
+<div style="display:none; background: rgba(0,0,0,0.05); padding: 3rem; text-align: center; border-radius: 8px; color: var(--text-muted);"><em>Map not available</em></div>
+<div class="city-stats-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 2rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border);">
+<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
+<span style="font-weight: 600;">Coral Springs</span>
+<span style="color: var(--accent); font-weight: 700;">33.3%</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
+<span style="font-weight: 600;">Miami</span>
+<span style="color: var(--accent); font-weight: 700;">22.2%</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
+<span style="font-weight: 600;">Tamarac</span>
+<span style="color: var(--accent); font-weight: 700;">11.1%</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
+<span style="font-weight: 600;">Jupiter</span>
+<span style="color: var(--accent); font-weight: 700;">7.4%</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
+<span style="font-weight: 600;">Overland Park</span>
+<span style="color: var(--accent); font-weight: 700;">3.7%</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
+<span style="font-weight: 600;">Orlando</span>
+<span style="color: var(--accent); font-weight: 700;">3.7%</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
+<span style="font-weight: 600;">Miramar</span>
+<span style="color: var(--accent); font-weight: 700;">3.7%</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
+<span style="font-weight: 600;">Miami Beach</span>
+<span style="color: var(--accent); font-weight: 700;">3.7%</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
+<span style="font-weight: 600;">Linden</span>
+<span style="color: var(--accent); font-weight: 700;">3.7%</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
+<span style="font-weight: 600;">Bradenton</span>
+<span style="color: var(--accent); font-weight: 700;">3.7%</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
+<span style="font-weight: 600;">Atlanta</span>
+<span style="color: var(--accent); font-weight: 700;">3.7%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- PROPERTY VIDEO TAB -->
+<div class="tab-content" id="property-video">
+<div class="section-header">
+<h2>Property Video Tour</h2>
+</div>
+<div class="card video-card">
+<div class="video-wrapper">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/6t59TI7xFDI?rel=0" title="700 Biltmore Way, Unit 1007 - Property Video Tour"></iframe>
+</div>
+<div class="video-actions">
+<p class="video-description">
+<strong>700 Biltmore Way, Unit 1007</strong> — Stream the property tour directly above, or open it on YouTube for full-screen viewing and easy sharing.
+</p>
+<a class="youtube-btn" href="https://www.youtube.com/watch?v=6t59TI7xFDI" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20">
+<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+</svg>
+Watch on YouTube
+<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
+<path d="M7 17L17 7"></path>
+<path d="M7 7h10v10"></path>
+</svg>
+</a>
+</div>
+</div>
+</div>
+</main>
+<footer>
+<div class="agent-contact">
+<p><strong>Joanna Jimenez</strong> | Licensed Real Estate Agent</p>
+<p>Compass One | (305) 302-6384 | joanna.jimenez@compass.com</p>
+</div>
+<div class="footer-note">
+            Generated on December 21, 2026. Data sourced from Compass Insights &amp; Showing Feedback.
+        </div>
+</footer>
+<script>
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('theme-icon');
+            if (body.getAttribute('data-theme') === 'light') {
+                body.setAttribute('data-theme', 'dark');
+                icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+            } else {
+                body.setAttribute('data-theme', 'light');
+                icon.innerHTML = '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+            }
+        }
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

@@ -448,6 +448,126 @@
             .video-actions { flex-direction: column; align-items: flex-start; }
             .youtube-btn { width: 100%; justify-content: center; }
         }
+    
+        /* Report History Date-Tab Strip */
+        .history-bar {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 5%;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: var(--transition);
+        }
+
+        .history-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .history-tabs {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            scrollbar-width: thin;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .history-pill {
+            white-space: nowrap;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--bg-light);
+            color: var(--text-main);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .history-pill:hover {
+            border-color: var(--accent);
+        }
+
+        .history-pill.active {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        [data-theme="dark"] .history-pill.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .latest-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #2A9D8F;
+            display: inline-block;
+        }
+
+        .history-pill.active .latest-dot {
+            background: #6EE7B7;
+        }
+
+        .archive-banner {
+            background: #FFFBEB;
+            border-bottom: 1px solid #FDE68A;
+            color: #92400E;
+            padding: 0.65rem 5%;
+            font-size: 0.88rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        [data-theme="dark"] .archive-banner {
+            background: #422006;
+            border-color: #854D0E;
+            color: #FDE68A;
+        }
+
+        .archive-return {
+            text-decoration: none;
+            font-weight: 700;
+            color: var(--primary);
+            background: #FFFFFF;
+            border: 1px solid #FCD34D;
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            transition: var(--transition);
+        }
+
+        .archive-return:hover {
+            border-color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .history-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            .history-tabs {
+                width: 100%;
+            }
+        }
+
     </style>
 </head>
 <body data-theme="light">
@@ -458,7 +578,7 @@
 <div class="meta-item">Coral Gables | 1 Bed | 1 Bath | $420,000 | MLS #A12139754</div>
 <div class="meta-item">
 <svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="18" rx="2" width="18" x="3" y="4"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
-                    Report Period: 14 December 2026 - 20 December 2026</div>
+                    Report Period: 21 December 2026 - 27 December 2026</div>
 </div>
 </div>
 <div class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
@@ -467,6 +587,13 @@
 </svg>
 </div>
 </header>
+    <nav class="history-bar" aria-label="Report History">
+        <span class="history-label">Report History (2 Weeks):</span>
+        <div class="history-tabs">
+            <a class="history-pill active" href="index.html" title="2026-12-28 (11 DOM)"><span class="latest-dot"></span>Dec 21 &ndash; Dec 27 (Latest)</a>
+            <a class="history-pill" href="history/2026-12-21.html" title="2026-12-21 (4 DOM)">Dec 14 &ndash; Dec 20</a>
+        </div>
+    </nav>
 <nav class="tabs">
 <div class="tab active" onclick="showTab('overview')">Overview</div>
 <div class="tab" onclick="showTab('feedback')">Feedback</div>
@@ -479,7 +606,7 @@
 <div class="metrics-grid">
 <div class="card">
 <div class="card-label">Last 7 Days Views</div>
-<div class="card-value">+349<span class="card-change">New</span></div>
+<div class="card-value">+229<span class="card-change">Updated</span></div>
 </div>
 <div class="card">
 <div class="card-label">Last 7 Days Showings</div>
@@ -487,7 +614,7 @@
 </div>
 <div class="card">
 <div class="card-label">Days on Market</div>
-<div class="card-value">4</div>
+<div class="card-value">11</div>
 </div>
 </div>
 <div class="section-header">
@@ -501,8 +628,8 @@
 </div>
 <div class="table-row">
 <div class="metric-name">Listing Views (Online)</div>
-<div class="last-7">+349</div>
-<div class="grand-total">349</div>
+<div class="last-7">+229</div>
+<div class="grand-total">578</div>
 </div>
 <div class="table-row">
 <div class="metric-name">Physical Showings</div>
@@ -511,13 +638,13 @@
 </div>
 <div class="table-row">
 <div class="metric-name">Emails Sent (Opened)</div>
-<div class="last-7">+6,240</div>
-<div class="grand-total">6,240</div>
+<div class="last-7">+6,520</div>
+<div class="grand-total">12,760</div>
 </div>
 <div class="table-row">
 <div class="metric-name">Social Media Views</div>
-<div class="last-7">+1,473</div>
-<div class="grand-total">1,473</div>
+<div class="last-7">+52</div>
+<div class="grand-total">1,525</div>
 </div>
 </div>
 </div>
@@ -527,6 +654,12 @@
 <h2>Client &amp; Agent Feedback</h2>
 </div>
 <div class="card">
+<div class="feedback-item">
+<div class="feedback-text">
+"1 showing scheduled for last week but buyer cancelled last minute."
+<span class="agent-date" style="display: block; margin-top: 0.5rem; font-style: normal;">— Dec 21 - Dec 27, 2026</span>
+</div>
+</div>
 <div class="feedback-item">
 <div class="feedback-text">
 "Listing launched on MLS on December 17, 2026. Initial online marketing and property video tour are live — no showings took place last week."
@@ -541,52 +674,20 @@
 <h2>Where People Are Viewing From</h2>
 </div>
 <div class="card">
-<img alt="Visitor Locations Map" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" src="property_views_map_clean.png?v=20261221_v1" style="width:100%; border-radius: 8px;"/>
+<img alt="Visitor Locations Map" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" src="property_views_map_clean.png?v=20261228_v1" style="width:100%; border-radius: 8px;"/>
 <div style="display:none; background: rgba(0,0,0,0.05); padding: 3rem; text-align: center; border-radius: 8px; color: var(--text-muted);"><em>Map not available</em></div>
 <div class="city-stats-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 2rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border);">
 <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
-<span style="font-weight: 600;">Coral Springs</span>
-<span style="color: var(--accent); font-weight: 700;">33.3%</span>
-</div>
-<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
 <span style="font-weight: 600;">Miami</span>
-<span style="color: var(--accent); font-weight: 700;">22.2%</span>
+<span style="color: var(--accent); font-weight: 700;">57.1%</span>
 </div>
 <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
-<span style="font-weight: 600;">Tamarac</span>
-<span style="color: var(--accent); font-weight: 700;">11.1%</span>
-</div>
-<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
-<span style="font-weight: 600;">Jupiter</span>
-<span style="color: var(--accent); font-weight: 700;">7.4%</span>
-</div>
-<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
-<span style="font-weight: 600;">Overland Park</span>
-<span style="color: var(--accent); font-weight: 700;">3.7%</span>
+<span style="font-weight: 600;">Raleigh</span>
+<span style="color: var(--accent); font-weight: 700;">28.6%</span>
 </div>
 <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
 <span style="font-weight: 600;">Orlando</span>
-<span style="color: var(--accent); font-weight: 700;">3.7%</span>
-</div>
-<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
-<span style="font-weight: 600;">Miramar</span>
-<span style="color: var(--accent); font-weight: 700;">3.7%</span>
-</div>
-<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
-<span style="font-weight: 600;">Miami Beach</span>
-<span style="color: var(--accent); font-weight: 700;">3.7%</span>
-</div>
-<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
-<span style="font-weight: 600;">Linden</span>
-<span style="color: var(--accent); font-weight: 700;">3.7%</span>
-</div>
-<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
-<span style="font-weight: 600;">Bradenton</span>
-<span style="color: var(--accent); font-weight: 700;">3.7%</span>
-</div>
-<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
-<span style="font-weight: 600;">Atlanta</span>
-<span style="color: var(--accent); font-weight: 700;">3.7%</span>
+<span style="color: var(--accent); font-weight: 700;">14.3%</span>
 </div>
 </div>
 </div>
@@ -624,7 +725,7 @@ Watch on YouTube
 <p>Compass One | (305) 302-6384 | joanna.jimenez@compass.com</p>
 </div>
 <div class="footer-note">
-            Generated on December 21, 2026. Data sourced from Compass Insights &amp; Showing Feedback.
+            Generated on December 28, 2026. Data sourced from Compass Insights &amp; Showing Feedback.
         </div>
 </footer>
 <script>
@@ -648,5 +749,15 @@ Watch on YouTube
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     </script>
+
+    <script data-history-scroll="1">
+        document.addEventListener('DOMContentLoaded', function() {
+            var activePill = document.querySelector('.history-pill.active');
+            if (activePill && activePill.scrollIntoView) {
+                activePill.scrollIntoView({ inline: 'center', block: 'nearest' });
+            }
+        });
+    </script>
+
 </body>
 </html>
